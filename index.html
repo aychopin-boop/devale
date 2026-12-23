@@ -46,6 +46,15 @@ svg{width:24px;height:24px;flex:none}
 .stat span:first-child::after{content:""}
 .stat::before{content:"";order:1;flex:1;border-bottom:2px dotted #6a452688;translate:0 -4px}
 .stat .num{order:2;font-size:23px}
+button.stat{width:100%;min-height:36px;padding:0;align-items:baseline;justify-content:flex-start;color:var(--rouge);font-weight:700}button.stat[hidden]{display:none}
+/* Classement mondial */
+#clas{z-index:5}#clas .card{width:min(500px,100%);padding-inline:42px}#clas h2{font-size:38px}#clas p{margin:2px 0 8px;font-size:17px;line-height:1.2}
+.filtre{display:flex;justify-content:center;gap:4px 14px;flex-wrap:wrap}.filtre button{min-height:32px;padding:0 2px;font-size:18px;color:var(--sepia);border-bottom:3px solid transparent}.filtre button[aria-checked=true]{color:var(--rouge);font-weight:700;border-color:var(--rouge)}
+#gListe{list-style:none;margin:8px 0;padding:0;height:clamp(120px,38vh,340px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--sepia) transparent}
+#gListe li{display:grid;grid-template-columns:34px 1fr auto 40px;align-items:center;gap:8px;min-height:36px;font-size:19px;text-align:left;white-space:nowrap;border-bottom:2px dotted #6a452644}
+#gListe li.moi{color:var(--rouge)}#gListe li>b{overflow:hidden;text-overflow:ellipsis}#gListe small{color:var(--sepia);font-size:15.5px;font-weight:500;margin-left:7px}
+#gListe button{width:36px;height:34px;min-height:0;padding:0;color:var(--sepia);justify-self:end}#gListe button svg{width:25px;height:28px}#gListe button[aria-pressed=true]{color:var(--rouge)}#gListe button[aria-pressed=true] path{fill:currentColor}
+#gMsg{min-height:1.2em;color:var(--rouge)!important}#gNom{margin-bottom:6px}#clas .go{width:calc(100% + 16px)}
 #infini p{margin:8px 0 14px;font-weight:500;font-size:19px;line-height:1.3}
 /* Salon : lignes d'encre pour écrire, une couleur par joueur */
 .champ{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:19px;margin-bottom:8px}
@@ -179,6 +188,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       <div class="map"><canvas id="map"></canvas></div>
       <div class="medals num" id="medals"></div>
       <div class="stat"><span>Ton record</span><span class="num" id="cBest"></span></div>
+      <button id="cClas" class="stat" hidden><span>Classement mondial</span><span class="num" id="cRang"></span></button>
     </section>
     <section class="body" data-m="parchemin" id="infini" role="tabpanel" aria-labelledby="tabInf" hidden>
       <p>Une île sans fin, différente à chaque partie. La corruption te suit et ronge le sol : reste trop longtemps dedans et elle te prend une de tes trois vies.</p>
@@ -239,6 +249,17 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     <button class="opt" id="sZik" role="switch" aria-checked="true"><span><b>Musique</b></span><i></i></button>
     <button class="go" id="sOk" data-m="tissu">Fermer</button>
     <button id="sCred" data-m="sobre">Crédits</button>
+  </div>
+</div>
+
+<div class="over" id="clas" hidden>
+  <div class="card" data-m="rouleau" role="dialog" aria-modal="true" aria-labelledby="gT">
+    <h2 id="gT"></h2><p id="gInfo"></p>
+    <div class="filtre" role="radiogroup" aria-label="Classe"><button role="radio" data-c="">Toutes</button><button role="radio" data-c="bouclier">Bouclier</button><button role="radio" data-c="epee">Épée</button><button role="radio" data-c="arbalete">Arbalète</button></div>
+    <ol id="gListe"></ol>
+    <p id="gMsg" role="status"></p>
+    <div id="gNom"><p>Choisis un nom pour entrer au classement. Il sera visible par tous, avec tes temps et tes trajectoires.</p><div class="champ"><label for="gNomI">Ton nom</label><input id="gNomI" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Chevalier"><button id="gOk" data-m="sobre">M’inscrire</button></div></div>
+    <button class="go" id="gFin" data-m="tissu">Fermer</button>
   </div>
 </div>
 
@@ -1702,6 +1723,29 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
 </script>
 <script>
+'use strict';
+// Classement mondial, côté jeu. Le serveur est dans serveur/ ; sans adresse, tout le classement est masqué.
+(function (racine) {
+  const ADRESSE = 'https://devale-classement.devale-jeu.workers.dev'; // adresse du serveur en ligne
+  const local = typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname), base = local ? 'http://127.0.0.1:8124' : ADRESSE;
+  // Trajectoire [x, y, s, ...] en mètres ↔ différences en décimètres, bien plus courtes
+  const serre = g => { const a = [0, 0, 0]; return g.map((v, i) => { const q = Math.round(v * 10), d = q - a[i % 3]; a[i % 3] = q; return d; }).join(' '); };
+  const deplie = t => { const a = [0, 0, 0]; return String(t).split(' ').map((d, i) => (a[i % 3] += +d) / 10); };
+  async function va(chemin, corps) {
+    const s = new AbortController(), m = setTimeout(() => s.abort(), 9000);
+    try { const r = await fetch(base + chemin, { signal: s.signal, ...(corps ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corps) } : {}) }), j = await r.json(); if (!r.ok) throw Object.assign(Error(j.erreur || 'refusé'), { refus: r.status < 500 }); return j; } finally { clearTimeout(m); }
+  }
+  const API = {
+    actif: !!base, serre, deplie,
+    liste: (p, c, j) => va('/classement?' + new URLSearchParams({ p, c: c || '', j: j || '' })),
+    fantome: async id => { const f = await va('/fantome?id=' + (id | 0)), g = deplie(f.g); if (g.length < 9 || g.length % 3 || !g.every(isFinite)) throw Error('fantôme illisible'); return { ...f, g }; },
+    envoie: (p, cls, t, g, nom, cle) => va('/temps', { p, cls, t, nom, cle, g: serre(g) })
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else racine.Classement = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 // Affichage 3D, son, commandes et interface. La logique de jeu est dans core.js.
 {
   const { World, Runner, COURSES, NB, daily, P, DT, CHUNK, MUR, rng, clamp, lerp, smooth } = Core;
@@ -1713,9 +1757,9 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
   // ---------- Sauvegarde ----------
   const KEY = 'devale-v11'; // à changer quand le relief change : les anciens temps ne sont plus comparables
-  let save = { runs: {}, inf: { d: 0, v: 0 }, mute: false, musique: true, visee: true, cls: 'bouclier', nom: '' };
+  let save = { runs: {}, inf: { d: 0, v: 0 }, mute: false, musique: true, visee: true, cls: 'bouclier', nom: '', cle: '', inscrit: false, joueur: '' };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}'), JSON.parse(localStorage.getItem('devale-reglages') || '{}')); } catch (e) { }
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); localStorage.setItem('devale-reglages', JSON.stringify({ mute: save.mute, musique: save.musique, visee: save.visee, cls: save.cls, nom: save.nom })); } catch (e) { } };
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); localStorage.setItem('devale-reglages', JSON.stringify({ mute: save.mute, musique: save.musique, visee: save.visee, cls: save.cls, nom: save.nom, cle: save.cle, inscrit: save.inscrit, joueur: save.joueur })); } catch (e) { } };
 
   // ---------- Ambiances ----------
   const BIOMES = [
@@ -2154,7 +2198,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   // ---------- Le chevalier ----------
   function makeKnight(ghost, teinte) { // teinte : couleurs d'un rival du salon
     const A = '#9fb4bd', B = '#6f8792', K = '#4a5f6b', D = '#231f2b', L = '#5a3d2c', T1 = teinte ? teinte[0] : '#3a4a94', T2 = teinte ? teinte[1] : '#2c3873', S = ghost ? '#bfe6ff' : teinte ? teinte[0] : '#f0792e', S2 = ghost ? S : teinte ? teinte[1] : '#c9541f', O = '#d9a441';
-    const mat = ghost ? new T.MeshBasicMaterial({ color: '#dff4ff', transparent: true, opacity: .38, depthWrite: false }) : lam;
+    const mat = ghost ? new T.MeshBasicMaterial({ color: teinte ? teinte[0] : '#dff4ff', transparent: true, opacity: teinte ? .3 : .38, depthWrite: false }) : lam;
     const g = new T.Group(), part = (geo, x, y, z, parent) => { const m = new T.Mesh(build(geo), mat); m.position.set(x, y, z); m.castShadow = !ghost && !teinte; parent.add(m); return m; };
     const piv = new T.Group(); piv.position.y = 1.15; piv.rotation.order = 'YXZ'; g.add(piv); // pivot des acrobaties, aux hanches
     const body = new T.Group(); piv.add(body);
@@ -2483,6 +2527,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return;
     if (!voile && (state === 'play' || state === 'count')) { if (/Arrow|Space/.test(e.code)) e.preventDefault(); keys[e.code] = true; }
     if (e.repeat) return;
+    if (!$('clas').hidden) { if (e.code === 'Escape') classementOuvre(false); return; }
     if (!$('cred').hidden) { if (e.code === 'Escape') credits(false); return; }
     if (!$('set').hidden) { if (e.code === 'Escape') setOpen(false); return; }
     if (e.code === 'KeyR' && state !== 'menu') { if (!manche) start(); }
@@ -2553,6 +2598,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     $('speedrun').hidden = mode !== 'run'; $('infini').hidden = mode !== 'inf';
     $('cName').textContent = c.name; $('cInfo').textContent = BIOMES[c.biome].name + ', ' + (c.length / 1000).toFixed(1).replace('.', ',') + ' km' + (ci ? ' (' + ci + ' sur ' + COURSES.length + ')' : ', le ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
     $('medals').innerHTML = MED.map(([n, col], i) => `<div class="${m >= 0 && m <= i ? 'won' : ''}" title="${n}">${Decor.piece(col)}${fmt(c.medals[i]).slice(0, -4)}</div>`).join('');
+    if (mode === 'run' && piste === c) situe();
     $('cBest').textContent = best ? fmt(best.t) : 'Aucun';
     const I = infR(); for (const k of CLS) $('k-' + k).setAttribute('aria-checked', k === save.cls); $('kTxt').textContent = INFO[save.cls].txt; $('hCap').textContent = INFO[save.cls].cap + ' (ou Z)'; $('tTurbo').textContent = INFO[save.cls].cap;
     $('iBest').textContent = I.d ? dist(I.d) : 'Aucune'; $('iMax').textContent = I.v ? Math.round(I.v * 3.6) + ' km/h' : 'Aucune';
@@ -2563,6 +2609,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     piste = mode === 'inf' ? null : mode === 'run' ? courses[ci] : (Reseau.prepare(), pisteSalon());
     world = piste ? new World(piste) : new World({ seed: Math.floor(Math.random() * 1e6) + 1, biome: Math.floor(Math.random() * NB), endless: true });
     run = new Runner(world, piste ? 'run' : 'endless', save.cls); setClass(hero, save.cls); setClass(ghost, save.cls); filin = 0; surfait = false; $('nrj').classList.toggle('trois', save.cls === 'arbalete'); run.assist = !!save.visee;
+    for (const z of spectres) cache(z);
     for (const t of tiles) t.i = null; for (const f of fleches) f.t = Math.min(f.t, .001);
     stream(run.s, 99);
     setGate(gates[0], 26); gates[1].visible = !!piste; if (piste) setGate(gates[1], world.length);
@@ -2582,7 +2629,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   function menu() {
     state = 'menu'; release(); $('menu').hidden = false; $('hud').hidden = $('over').hidden = $('pause').hidden = true; $('help').hidden = TOUCH;
     if (manche) { if (!run.done) salon?.envoie({ t: 'abandon' }); manche = null; } voile = false;
-    ghost.g.visible = false; load(); refresh(); drawMap(); resize();
+    ghost.g.visible = false; for (const f of spectres) cache(f); load(); refresh(); drawMap(); resize();
   }
   function start(m) { // m : manche lancée par l'hôte du salon
     if (mode === 'salon' && !(m && m.fin)) return jouerSalon();
@@ -2608,7 +2655,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   function drawLives() { if (hearts !== run.lives) { hearts = run.lives; $('lives').innerHTML = [0, 1, 2].map(i => i < hearts ? HEART : HEART.replace('<svg', '<svg class="off"')).join(''); } }
   function garde() { // enregistre le temps si c'est un record ; pas de record sur un parcours tiré au hasard
     const c = piste, old = save.runs[rid(c)]; if (!courses.some(q => q.id === c.id) || old && old.t <= run.time) return;
-    save.runs[rid(c)] = { t: run.time, sp: run.splits, g: trail }; for (const k in save.runs) if (k.startsWith('jour-') && k.split('@')[0] !== courses[0].id) delete save.runs[k]; store();
+    save.runs[rid(c)] = { t: run.time, sp: run.splits, g: trail, env: 0 }; for (const k in save.runs) if (k.startsWith('jour-') && k.split('@')[0] !== courses[0].id) delete save.runs[k]; store(); publie();
   }
   function finish() {
     drawLives();
@@ -2618,7 +2665,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     if (mode === 'run') {
       const c = courses[ci], old = save.runs[rid(c)], t = run.time, m = medalOf(c, t), rec = !old || t < old.t;
       if (rec) garde();
-      showOver(rec ? 'Nouveau record !' : 'Course finie', fmt(t), old ? (rec ? '−' : '+') + Math.abs(t - old.t).toFixed(3) + ' s par rapport à ton record' : 'Bats ce temps contre ton fantôme.', [['Vitesse max', top], ['Atterrissages parfaits', run.perfects], ['Chocs et chutes', run.hits]], 'Recommencer');
+      showOver(rec ? 'Nouveau record !' : 'Course finie', fmt(t), old ? (rec ? '−' : '+') + Math.abs(t - old.t).toFixed(3) + ' s par rapport à ton record' : 'Bats ce temps contre ton fantôme.', [...defis().map(f => [ch(f.nom) + ' (' + fmt(f.t) + ')', (t < f.t ? '−' : '+') + Math.abs(t - f.t).toFixed(3) + ' s']), ['Vitesse max', top], ['Atterrissages parfaits', run.perfects], ['Chocs et chutes', run.hits], ...(Classement.actif ? [['Rang mondial', '<span id="oRang">…</span>']] : [])], 'Recommencer'); rangFinal();
       $('medal').hidden = false; $('medal').innerHTML = m >= 0 ? `${Decor.piece(MED[m][1])}Médaille ${['d’or', 'd’argent', 'de bronze'][m]}` : `Bronze à ${fmt(c.medals[2]).slice(0, -4)}`;
       $('oNext').hidden = false; $('oNext').textContent = 'Parcours suivant';
       notes([0, 2, 3, 5, 7], { v: 1.3 }, .11);
@@ -2630,7 +2677,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   }
   $('tabRun').onclick = () => setMode('run'); $('tabInf').onclick = () => setMode('inf');
   for (const k of CLS) $('k-' + k).onclick = () => { if (save.cls === k) return; save.cls = k; store(); salon?.envoie({ t: 'cls', cls: k }); load(); refresh(); };
-  $('prev').onclick = () => pick(-1); $('next').onclick = () => pick(1); $('play').onclick = () => start(); $('tabSal').onclick = () => setMode('salon');
+  $('prev').onclick = () => pick(-1); $('next').onclick = () => pick(1); $('play').onclick = () => start(); $('cClas').onclick = () => classementOuvre(true); $('tabSal').onclick = () => setMode('salon');
   $('again').onclick = () => state === 'pause' || voile ? resume() : start(); $('toMenu').onclick = () => { if (salon?.hote && etat?.phase === 'bilan' && !voile) salon.envoie({ t: 'salon' }); menu(); }; $('pause').onclick = () => { if (state === 'pause' || voile) resume(); else if (state === 'play' || state === 'count') pause(); };
   const setOpen = v => { if (v && !voile && (state === 'play' || state === 'count')) pause(); $('set').hidden = !v; (v ? $('sAide') : $('gear')).focus({ preventScroll: true }); };
   const credits = v => { $('cred').hidden = !v; $(v ? 'cOk' : 'sCred').focus({ preventScroll: true }); };
@@ -2693,6 +2740,57 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     }
     run.events.length = 0;
   }
+
+  // ---------- Classement mondial ----------
+  // Trois fantômes d'autres joueurs au plus, gardés par parcours tant que la page est ouverte
+  const spectres = [['#e58ac0', '#e58ac0'], ['#8fd67a', '#8fd67a'], ['#f0c95a', '#f0c95a']].map(T0 => { const f = makeKnight(true, T0), nom = document.createElement('div'), pion = document.createElement('b'); f.g.visible = false; nom.style.borderColor = pion.style.background = T0[0]; nom.hidden = pion.hidden = true; $('noms').append(nom); $('bar').append(pion); return { f, nom, pion, id: 0 }; });
+  const choisis = {}, defis = () => mode === 'run' && choisis[courses[ci].id] || [], cle = c => KEY.slice(7) + '/' + c.id;
+  let filtre = '', vueN = 0, situeK = '';
+  const cache = z => { z.f.g.visible = false; z.nom.hidden = z.pion.hidden = true; };
+  // Place un nom au-dessus d'un chevalier, s'il est dans le champ
+  const vQ = V(0, 0, 0); function etiquette(el, x, y, s, pres, vu) { vQ.set(x, y + 3.7, -s).project(cam); vu = vu && vQ.z < 1 && Math.abs(vQ.x) < 1.05 && Math.abs(vQ.y) < 1.05 && pres > 4; el.hidden = !vu; if (vu) el.style.transform = `translate(-50%,-100%) translate(${((vQ.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - vQ.y) / 2 * innerHeight).toFixed(1)}px) scale(${clamp(1.15 - pres / 260, .62, 1).toFixed(2)})`; }
+  function spectre(z, d, at, moving, dt) {
+    if (!moving) return cache(z); if (z.id !== d.id) { z.id = d.id; z.nom.textContent = d.nom; setClass(z.f, d.cls); }
+    const g = d.g, n = g.length / 3 - 1, k = Math.min(run.time * 10, n - .001), i = Math.floor(k) * 3, u = k % 1, x = lerp(g[i], g[i + 3], u), y = lerp(g[i + 1], g[i + 4], u), s = lerp(g[i + 2], g[i + 5], u), pres = Math.hypot(s - at.s, x - at.x, y - at.y), vu = pres > 3 && Math.abs(s - at.s) < 420;
+    z.f.g.visible = vu; if (vu) { pose(z.f, { vy: 0, near: 9, ground: y - world.floor(x, s, y + .6) < .6, speed: 50, steer: 0 }, dt); setHero(z.f, x, y, s, -Math.atan2(g[i + 3] - g[i], Math.max(1, g[i + 5] - g[i + 2])), 0); }
+    etiquette(z.nom, x, y, s, pres, vu); z.pion.hidden = false; z.pion.style.left = clamp(s / world.length * 100, 0, 100) + '%';
+  }
+  // Envoi des records pas encore envoyés. Rien ne part avant l'inscription ; un échec de réseau sera retenté au prochain record ou au prochain lancement
+  let envoi = Promise.resolve(), dernierRang = null;
+  function publie() {
+    if (!Classement.actif || !save.inscrit) return envoi;
+    return envoi = envoi.then(async () => { for (const k in save.runs) { const o = save.runs[k], [id, c] = k.split('@'), p = courses.find(q => q.id === id); if (!p || o.env || !o.g) continue;
+      try { const r = await Classement.envoie(cle(p), c || 'bouclier', o.t, o.g, save.nom, save.cle); save.joueur = r.joueur; dernierRang = { k, r }; o.env = 1; } catch (e) { if (e.refus) o.env = 2; else break; } store(); } situeK = ''; });
+  }
+  async function situe() { // rang affiché sous le record, au menu
+    $('cClas').hidden = !Classement.actif; const c = courses[ci], k = c.id + save.joueur; if (!Classement.actif || k === situeK) return; situeK = k; $('cRang').textContent = '…';
+    try { const r = await Classement.liste(cle(c), '', save.joueur); if (situeK === k) $('cRang').textContent = r.moi ? rang(r.moi.rang) + ' sur ' + r.total : r.total ? r.total + ' joueur' + (r.total > 1 ? 's' : '') : 'à ouvrir'; } catch (e) { if (situeK === k) { $('cRang').textContent = 'hors ligne'; situeK = ''; } }
+  }
+  async function rangFinal() {
+    if (!Classement.actif) return; const c = courses[ci], ecris = t => { if ($('oRang') && state === 'end') $('oRang').textContent = t; };
+    if (!save.inscrit) return ecris('inscris-toi au menu'); await publie();
+    if (save.runs[rid(c)]?.env === 2) return ecris('temps refusé');
+    try { const r = await Classement.liste(cle(c), '', save.joueur); ecris(r.moi ? rang(r.moi.rang) + ' sur ' + r.total : 'pas encore envoyé'); } catch (e) { ecris('hors ligne'); }
+  }
+  function classementOuvre(v) { $('clas').hidden = !v; if (!v) { $('cClas').focus({ preventScroll: true }); return; } $('gNomI').value = save.nom; $('gMsg').textContent = ''; $('gFin').focus({ preventScroll: true }); classementMontre(); }
+  async function classementMontre() {
+    const c = courses[ci], n = ++vueN; $('gT').textContent = c.name; $('gNom').hidden = save.inscrit; for (const b of document.querySelectorAll('.filtre button')) b.setAttribute('aria-checked', b.dataset.c === filtre);
+    $('gInfo').textContent = 'Lecture du classement…'; let r; try { r = await Classement.liste(cle(c), filtre, save.joueur); } catch (e) { if (n === vueN) { $('gInfo').textContent = 'Le classement ne répond pas. Réessaie plus tard.'; $('gListe').replaceChildren(); } return; }
+    if (n !== vueN) return; $('gInfo').textContent = r.total ? 'Touche un fanion pour courir contre son fantôme (trois au plus).' : 'Personne n’a encore couru ici. La première place est libre.';
+    const l = r.liste.map((x, i) => ({ ...x, rang: i + 1 })); if (r.moi && !l.some(x => x.moi)) l.push({ ...r.moi, moi: true });
+    $('gListe').replaceChildren(...l.map(x => {
+      const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'), k = document.createElement('small'), t = document.createElement('span'); li.className = x.moi ? 'moi' : ''; a.className = t.className = 'num';
+      a.textContent = x.rang; b.textContent = Reseau.nomPropre(x.nom); k.textContent = INFO[x.cls]?.nom.toLowerCase() || ''; b.append(k); t.textContent = fmt(+x.t); li.append(a, b, t);
+      if (!x.moi) { const f = document.createElement('button'), D = choisis[c.id] = choisis[c.id] || []; f.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4l13 4.500L6 13z"/><path d="M6 3v18"/></svg>'; f.setAttribute('aria-label', 'Courir contre ' + b.firstChild.data); f.setAttribute('aria-pressed', D.some(q => q.id === x.id));
+        f.onclick = async () => { const i = D.findIndex(q => q.id === x.id); if (i >= 0) { D.splice(i, 1); for (const z of spectres) cache(z); } else { if (D.length >= spectres.length) { $('gMsg').textContent = 'Trois fantômes au plus : retires-en un.'; return; } f.disabled = true; $('gMsg').textContent = ''; try { const g = await Classement.fantome(x.id); if (INFO[g.cls] && D.length < spectres.length && !D.some(q => q.id === x.id)) D.push({ id: x.id, nom: Reseau.nomPropre(g.nom), cls: g.cls, t: +g.t, g: g.g }); } catch (e) { $('gMsg').textContent = 'Ce fantôme n’a pas pu être chargé.'; } f.disabled = false; }
+          f.setAttribute('aria-pressed', D.some(q => q.id === x.id)); if (D.length) $('gMsg').textContent = 'Tu courras contre ' + D.map(q => q.nom).join(', ') + '.'; }; li.append(f); }
+      return li;
+    }));
+    const L = $('gListe'), M = L.querySelector('.moi'); L.scrollTop = M ? M.offsetTop - L.offsetTop - L.clientHeight / 2 : 0;
+  }
+  async function inscrit() { if (!$('gNomI').value.trim()) { $('gMsg').textContent = 'Il te faut un nom.'; return; } save.nom = Reseau.nomPropre($('gNomI').value); save.cle = save.cle || [...crypto.getRandomValues(new Uint8Array(20))].map(b => b.toString(16).padStart(2, '0')).join(''); save.inscrit = true; store(); $('gMsg').textContent = 'Bienvenue, ' + save.nom + ' !'; await publie(); refresh(); classementMontre(); }
+  $('gFin').onclick = () => classementOuvre(false); $('clas').onclick = e => { if (e.target === $('clas')) classementOuvre(false); }; $('gOk').onclick = inscrit; $('gNomI').onkeydown = e => { if (e.key === 'Enter') inscrit(); };
+  for (const b of document.querySelectorAll('.filtre button')) b.onclick = () => { filtre = b.dataset.c; classementMontre(); };
 
   // ---------- Salon multijoueur ----------
   // La logique est dans reseau.js. Ici : le panneau du menu, les rivaux à l'écran, le classement.
@@ -2767,7 +2865,6 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   }
   function retire(id) { const r = rivaux.get(id); if (!r) return; rivaux.delete(id); r.f.g.visible = r.ombre.visible = r.corde.visible = false; r.nom.hidden = r.pion.hidden = true; }
   function decale() { run.x = run.px = run.x + (manche.place - (manche.n - 1) / 2) * 1.9; run.y = run.py = world.height(run.x, run.s); } // côte à côte sur la ligne
-  const vP = V(0, 0, 0);
   function montre(r, at, dt) {
     const B = r.b, f = r.f; if (!B.length || state === 'menu') { f.g.visible = r.ombre.visible = r.corde.visible = false; r.nom.hidden = true; return; }
     const t = performance.now() - r.dec - RETARD; while (B.length > 2 && B[1][0] <= t) B.shift();
@@ -2785,8 +2882,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     } else r.corde.visible = false;
     r.sol = sol; r.fl = fl;
     const g = world.floor(x, s, y + .6); r.ombre.visible = f.g.visible && loin < 160; if (r.ombre.visible) { const q = run.slope(x, s, y + .6); r.ombre.position.set(x, g + .12, -s); r.ombre.quaternion.setFromUnitVectors(UP, V(-q.dx, 1, q.ds).normalize()); r.ombre.scale.setScalar(clamp(.8 - (y - g) * .015, .35, .8)); }
-    vP.set(x, y + 3.7, -s).project(cam); const vu = f.g.visible && vP.z < 1 && Math.abs(vP.x) < 1.05 && Math.abs(vP.y) < 1.05 && pres > 4; r.nom.hidden = !vu;
-    if (vu) r.nom.style.transform = `translate(-50%,-100%) translate(${((vP.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - vP.y) / 2 * innerHeight).toFixed(1)}px) scale(${clamp(1.15 - pres / 260, .62, 1).toFixed(2)})`;
+    etiquette(r.nom, x, y, s, pres, f.g.visible);
   }
   const classe = () => { const m = moi(), v = j => j.etat === 'fini' ? 1e7 - (j.tps || 0) : j.etat !== 'course' ? -1e7 : j.id === etat.toi ? run.done ? 1e7 - run.time : run.s : rivaux.get(j.id)?.s || 0; return m ? etat.joueurs.filter(j => j.etat !== 'salon').sort((a, b) => v(b) - v(a)) : []; };
   const sursis = () => finA ? Math.max(0, Math.ceil((finA - performance.now()) / 1000)) : 0;
@@ -2891,6 +2987,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       $('barG').style.left = clamp(s / world.length * 100, 0, 100) + '%';
     }
 
+    if (mode === 'run') defis().forEach((f, i) => spectre(spectres[i], f, at, moving, dt));
     if (salon) reseau(at, dt);
 
     // Caméra
@@ -2971,7 +3068,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   // Les menus répondent : le bois claque, l'arme choisie se fait entendre
   addEventListener('click', e => { const b = e.target.closest?.('button'); if (!b || state === 'count') return; const k = b.id.slice(2); if (CLS.includes(k)) joue({ bouclier: 'plaque', epee: 'lame', arbalete: 'detente' }[k], { v: .6 }); else joue('declic', { v: .6 }); });
   { const c = Reseau.codePropre(new URLSearchParams(location.hash.slice(1)).get('salon')); if (c.length === 5) { mode = 'salon'; $('zCode').value = c; } }
-  menu();
+  menu(); publie();
   document.fonts?.ready.then(() => mode === 'run' && drawMap());
   requestAnimationFrame(frame);
 }
