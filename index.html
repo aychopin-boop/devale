@@ -26,7 +26,7 @@ svg{width:24px;height:24px;flex:none}
 #menu{position:fixed;left:clamp(12px,6vw,96px);top:0;bottom:0;width:min(400px,calc(100vw - 24px));display:flex;flex-direction:column;justify-content:center;isolation:isolate}
 #poteau{position:absolute;z-index:-1;left:50%;top:max(0px,calc(50% - 352px));bottom:-20px;width:40px;margin-left:-20px}
 #logo{margin:0 0 -6px -10px;align-self:flex-start;width:min(330px,88%);height:92px;padding:0 34px 8px 26px;display:flex;align-items:center;justify-content:center;font-size:74px;line-height:1;font-weight:800;color:var(--or);text-shadow:0 3px 0 var(--nuit);rotate:4deg;z-index:1}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -8px}
+.tabs{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:4px;margin:0 -8px}
 .tabs button{height:52px;font-size:25px;font-weight:700;color:var(--creme)}
 .tabs button:first-child{rotate:-1deg}.tabs button:last-child{rotate:1deg}
 .tabs button[aria-selected=true]{color:var(--encre);font-weight:700}
@@ -47,6 +47,25 @@ svg{width:24px;height:24px;flex:none}
 .stat::before{content:"";order:1;flex:1;border-bottom:2px dotted #6a452688;translate:0 -4px}
 .stat .num{order:2;font-size:23px}
 #infini p{margin:8px 0 14px;font-weight:500;font-size:19px;line-height:1.3}
+/* Salon : lignes d'encre pour écrire, une couleur par joueur */
+.champ{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:19px;margin-bottom:8px}
+.champ input{font:700 23px/1.1 Grenze,serif;color:var(--encre);background:#6a45261a;border:0;border-bottom:3px solid var(--sepia);border-radius:0;height:44px;padding:0 8px;width:100%;user-select:text;-webkit-user-select:text}
+.champ input:focus-visible{outline:none;border-color:var(--rouge);background:#6a452630}
+.champ input::placeholder{color:#6a4526b0;font-weight:500}
+#zCode{text-transform:uppercase;letter-spacing:.12em}#zCode::placeholder{text-transform:none;letter-spacing:0}
+.champ button{height:46px;padding:0 14px 4px;color:var(--creme);font-size:19px}
+#zMsg{margin:6px 0 0;min-height:1.25em;font-size:17px;line-height:1.2;color:var(--rouge);text-align:center;text-wrap:balance}
+#zOut p.aide{margin:0 0 12px;font-weight:500;font-size:18px;line-height:1.25}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:19px}
+#zCopie{font-size:29px;font-weight:700;letter-spacing:.1em;color:var(--rouge);padding:0 6px;border-bottom:2px dotted var(--rouge);min-height:40px}
+#zQuit{color:var(--creme);font-size:17px;height:40px;min-height:0;padding:0 12px 4px}
+#zListe{list-style:none;margin:8px 0 6px;padding:0;max-height:clamp(84px,25vh,232px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--sepia) transparent}
+#zListe.plein li{height:22px;font-size:17px}#zListe.plein small{font-size:14.5px}#zListe.plein button{height:21px}
+#zListe li{display:flex;align-items:center;gap:8px;height:29px;font-size:19px;white-space:nowrap}
+#zListe i{flex:none;width:13px;height:15px;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);box-shadow:inset 0 0 0 9px #0000}
+#zListe b{font-weight:700;overflow:hidden;text-overflow:ellipsis}#zListe small{color:var(--sepia);font-size:15.5px;font-weight:500}#zListe span{margin-left:auto}
+#zListe button{min-height:0;width:26px;height:26px;color:var(--rouge);font-size:24px;line-height:1;padding:0;flex:none}
+#play:disabled,.champ button:disabled{filter:saturate(.35) brightness(.85);cursor:default}#play.long{font-size:30px}
 #choix{margin:-3px -6px 0;padding:12px 26px 14px;color:var(--creme)}
 .classes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .classes button{flex-direction:column;gap:0;height:112px;padding:14px 0 30px;font-size:20px;line-height:1;font-weight:700;color:#e2d3bb}
@@ -73,6 +92,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 #left{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));color:#fff;text-shadow:0 2px 0 #2b1d1a99,0 0 12px #2b1d1a66}
 #speed{font-size:62px;line-height:1}
 #speed+span{font-size:16px;margin-left:6px}
+#noms div{position:absolute;left:0;top:0;font:600 14px/1.2 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--cream);border:2px solid;border-radius:8px;padding:1px 8px;white-space:nowrap;will-change:transform}
 #nrj{width:190px;height:18px;border:2px solid var(--cream);background:#2b1d1a66;border-radius:9px;overflow:hidden;margin-top:6px}
 #nrj i{display:block;height:100%;background:var(--gold)}
 #nrj.ready i{background:var(--coral)}
@@ -129,6 +149,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
 <div id="hud" hidden>
   <div id="danger"></div>
+  <div id="noms"></div>
   <div id="main"><span class="num" id="mainV">0:00.000</span><small id="mainS"></small></div>
   <div id="bar"><i id="barI"></i><b id="barG" hidden></b></div>
   <div id="lives" hidden></div>
@@ -146,7 +167,8 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   <h1 id="logo" data-m="enseigne">Dévale</h1>
     <div class="tabs" role="tablist">
       <button role="tab" id="tabRun" data-m="gauche" data-on="gaucheOn" aria-selected="true" aria-controls="speedrun">Speedrun</button>
-      <button role="tab" id="tabInf" data-m="droite" data-on="droiteOn" aria-selected="false" aria-controls="infini">Infini</button>
+      <button role="tab" id="tabInf" data-m="fonce" data-on="clair" aria-selected="false" aria-controls="infini">Infini</button>
+      <button role="tab" id="tabSal" data-m="droite" data-on="droiteOn" aria-selected="false" aria-controls="salon">Salon</button>
     </div>
     <section class="body" data-m="parchemin" id="speedrun" role="tabpanel" aria-labelledby="tabRun">
       <div class="pick">
@@ -162,6 +184,23 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       <p>Une île sans fin, différente à chaque partie. La corruption te suit et ronge le sol : reste trop longtemps dedans et elle te prend une de tes trois vies.</p>
       <div class="stat"><span>Meilleure distance</span><span class="num" id="iBest"></span></div>
       <div class="stat"><span>Vitesse max</span><span class="num" id="iMax"></span></div>
+    </section>
+    <section class="body" data-m="parchemin" id="salon" role="tabpanel" aria-labelledby="tabSal" hidden>
+      <div id="zOut">
+        <p class="aide">Cours contre tes amis, jusqu’à huit. Crée un salon et donne-leur le code, ou entre le leur.</p>
+        <div class="champ"><label for="zNom">Ton nom</label><input id="zNom" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Chevalier"></div>
+        <div class="champ"><label for="zCode">Code</label><input id="zCode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 lettres"><button id="zJoin" data-m="sobre">Rejoindre</button></div>
+      </div>
+      <div id="zIn" hidden>
+        <div class="tete"><span>Code</span><button id="zCopie" title="Copier l’invitation" aria-label="Copier l’invitation"></button><button id="zQuit" data-m="sobre">Quitter</button></div>
+        <ul id="zListe"></ul>
+        <div class="pick">
+          <button id="zPrev" aria-label="Carte précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div style="grid-column:2"><b id="zCarte"></b><small id="zInfo"></small></div>
+          <button id="zNext" style="grid-column:3" aria-label="Carte suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <p id="zMsg" role="status"></p>
     </section>
     <div id="choix" data-m="bois"><div class="classes" role="radiogroup" aria-label="Classe">
       <button role="radio" id="k-bouclier" data-m="banniere" data-on="banniereOn" aria-checked="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5l8 2.5v6c0 5-3.4 8.700-8 10.500C7.400 19.700 4 16 4 11V5z"/><path d="M12 6v12M8 10h8"/></svg>Bouclier</button>
@@ -209,7 +248,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     <dl>
       <dt>Idée, direction et tests</dt><dd>acnologia</dd>
       <dt>Code, modèles 3D, musique, bruitages et menus</dt><dd>Claude, l’IA d’Anthropic</dd>
-      <dt>Moteur 3D</dt><dd>Three.js</dd>
+      <dt>Moteur 3D et réseau</dt><dd>Three.js et PeerJS</dd>
       <dt>Polices</dt><dd>Grenze, Oswald et Poppins</dd>
       <dt>Inspirations</dt><dd>Haste, hoone.net et l’ambiance de Samurai Champloo</dd>
     </dl>
@@ -221,7 +260,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 <script>
 // Cœur du jeu : terrain, objets et physique. Aucun affichage ici, donc testable dans Node.
 (function (root) {
-  const TAU = Math.PI * 2, DT = 1 / 120, CHUNK = 60, MUR = 5, MUR_L = 4.7; // MUR : pas de la muraille, MUR_L : demi-largeur
+  const TAU = Math.PI * 2, DT = 1 / 120, CHUNK = 60, MUR = 5, MUR_L = 4.7, NB = 7; // NB : nombre de biomes ; MUR : pas de la muraille, MUR_L : demi-largeur
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const lerp = (a, b, t) => a + (b - a) * t;
   const smooth = t => (t = clamp(t, 0, 1), t * t * (3 - 2 * t));
@@ -357,7 +396,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       if (e > 0) y -= 5 * e; // falaise
       return y;
     }
-    biomeAt(s) { return this.endless ? (this.biome + Math.floor(Math.max(0, s) / 2400)) % 5 : this.biome; }
+    biomeAt(s) { return this.endless ? (this.biome + Math.floor(Math.max(0, s) / 2400)) % NB : this.biome; }
 
     // Muraille où l'on court : une par tranche de 620 m au plus, droite, sans aucun obstacle.
     // Le dessus est une ligne brisée de pas MUR, la même pour le dessin et pour la physique.
@@ -868,7 +907,9 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     { id: 'dunes', name: 'Grandes dunes', seed: 77, biome: 1, length: 4200, amp: 22, cell: 128, curve: 55, width: 105, rocks: .9, vines: .7, medals: [57, 65, 75] },
     { id: 'banquise', name: 'Banquise', seed: 128, biome: 2, length: 4800, amp: 18, cell: 98, curve: 65, width: 88, rocks: 1.1, vines: 1, medals: [75, 83, 92] },
     { id: 'crepuscule', name: 'Crépuscule', seed: 305, biome: 3, length: 5600, amp: 21, cell: 106, curve: 70, width: 82, rocks: 1.4, vines: 1.3, medals: [84, 97, 110] },
-    { id: 'volcan', name: 'Le volcan', seed: 512, biome: 4, length: 6600, amp: 24, cell: 104, curve: 75, width: 80, rocks: 1.8, vines: 1.7, medals: [94, 112, 131] }
+    { id: 'volcan', name: 'Le volcan', seed: 512, biome: 4, length: 6600, amp: 24, cell: 104, curve: 75, width: 80, rocks: 1.8, vines: 1.7, medals: [94, 112, 131] },
+    { id: 'vergers', name: 'Vergers en fleurs', seed: 903, biome: 5, length: 5200, amp: 23, cell: 122, curve: 60, width: 98, rocks: .8, vines: .8, medals: [77, 84, 92] },
+    { id: 'marais', name: 'Marais des sorcières', seed: 1234, biome: 6, length: 6000, amp: 20, cell: 102, curve: 78, width: 84, rocks: 1.3, vines: 1.6, medals: [91, 107, 125] }
   ];
 
   // Pilote automatique, pour équilibrer les temps
@@ -908,15 +949,17 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   }
 
   // Parcours du jour : même graine pour tout le monde à une date donnée
-  function daily(d) {
-    const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(), r = rng(seed);
-    const c = { id: 'jour-' + seed, name: 'Parcours du jour', seed, biome: Math.floor(r() * 5), length: 3400 + Math.floor(r() * 12) * 100, amp: 16 + r() * 7, cell: 96 + r() * 32, curve: 45 + r() * 30, width: 82 + r() * 24, rocks: .7 + r() * .9, vines: .5 + r() };
+  function daily(d) { const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); return tire(seed, 'jour-' + seed, 'Parcours du jour'); }
+  function hasard(seed) { return tire(seed, 'hasard-' + seed, 'Parcours au hasard'); } // manches du salon
+  function tire(seed, id, name) {
+    const r = rng(seed);
+    const c = { id, name, seed, biome: Math.floor(r() * NB), length: 3400 + Math.floor(r() * 12) * 100, amp: 16 + r() * 7, cell: 96 + r() * 32, curve: 45 + r() * 30, width: 82 + r() * 24, rocks: .7 + r() * .9, vines: .5 + r() };
     const v = 74 - c.rocks * 3 - c.vines * 3; // vitesse moyenne visée pour l'or
     c.medals = [1, 1.2, 1.42].map(k => Math.round(c.length / v * k));
     return c;
   }
 
-  const api = { MUR, MUR_L, daily, World, Runner, COURSES, P, DT, CHUNK, bot, rng, clamp, lerp, smooth };
+  const api = { MUR, MUR_L, NB, daily, hasard, World, Runner, COURSES, P, DT, CHUNK, bot, rng, clamp, lerp, smooth };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
 })(typeof self !== 'undefined' ? self : this);
 
@@ -1307,7 +1350,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       const vol = !e.actif || typeof document !== 'undefined' && document.hidden ? 0 : e.etat === 'pause' ? .5 : e.etat === 'menu' ? .8 : 1;
       const c = e.corruption || 0, jeu = e.etat === 'play', f = e.etat === 'pause' ? 420 : e.etat === 'menu' ? 6500 : e.etat === 'end' ? 1800 : Math.min(14000, 4200 + e.vitesse * 110) * (e.air > 1 ? .45 : 1) * (1 - c * .85);
       const ry = jeu ? 1 - c * .25 : e.etat === 'menu' || e.etat === 'count' ? .85 : .6, t = ac.currentTime, k = [vol, f / 60 | 0, ry * 20 | 0].join();
-      limite = e.infini ? 32 : 64; desaccord = 1 - c * .045; tonVoulu = [0, 3, -2, -4, 1][e.biome % 5] || 0;
+      limite = e.infini ? 32 : 64; desaccord = 1 - c * .045; tonVoulu = [0, 3, -2, -4, 1, 2, -3][e.biome % 7] || 0;
       if (vol && !marche) { marche = true; base = Math.max(base, t + .05); } else if (!vol) marche = false;
       if (k !== etat.k) { etat.k = k; volume.gain.setTargetAtTime(vol * .9, t, .12); filtre.frequency.setTargetAtTime(Math.max(300, f), t, .22); rythme.gain.setTargetAtTime(ry, t, .15); }
     }
@@ -1515,9 +1558,153 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
 </script>
 <script>
+'use strict';
+// Salon multijoueur. Les navigateurs se parlent directement (WebRTC, par PeerJS) : l'hôte tient le salon et relaie les autres.
+// `Hote` et `carte` n'utilisent ni page ni réseau : testables dans Node (outils/salon.js).
+(function (racine) {
+  const MAX = 8, DEPART = 4, DELAI = 30, BILAN = 15, MUET = 20000; // joueurs, puis secondes : compte à rebours, sursis après la première arrivée, pause entre deux manches ; silence toléré en ms
+  const POINTS = [10, 7, 5, 4, 3, 2, 1, 1], CLASSES = ['bouclier', 'epee', 'arbalete'], LETTRES = 'ABCDEFGHJKLMNPQRSTUVWXYZ', PREFIXE = 'devale-salon-1-';
+  const nombre = v => typeof v === 'number' && isFinite(v);
+  const nomPropre = n => String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14) || 'Chevalier';
+  const codePropre = c => String(c || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
+
+  // Une carte voyage sous forme courte ; chaque navigateur reconstruit le même parcours. Renvoie null si elle est invalide.
+  function carte(C, c) {
+    if (!c || typeof c !== 'object') return null;
+    if (c.k === 'c') return Number.isInteger(c.i) && C.COURSES[c.i] || null;
+    if (c.k === 'jour') { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(c.d); return m ? C.daily(new Date(+m[1], m[2] - 1, +m[3])) : null; }
+    if (c.k === 'h') return Number.isInteger(c.g) && c.g > 0 && c.g < 1e9 ? C.hasard(c.g) : null;
+    return null;
+  }
+
+  // Le salon lui-même. L'hôte joue comme les autres : son propre jeu passe par le même `recoit`.
+  class Hote {
+    constructor(C, code, o = {}) {
+      this.C = C; this.code = code; this.temps = o.temps || (() => Date.now()); this.alea = o.alea || Math.random;
+      this.joueurs = new Map(); this.phase = 'salon'; this.choix = { k: 'h' }; this.carte = null; this.manche = 0; this.fin = 0; this.sale = false; this.dernier = 0; this.battement = 0;
+    }
+    entre(id, nom, cls, envoie) {
+      if (this.joueurs.has(id)) return false;
+      if (this.joueurs.size >= MAX) { envoie({ t: 'refus', m: 'Ce salon est plein.' }); return false; }
+      const pris = [...this.joueurs.values()]; let coul = 0; while (pris.some(j => j.coul === coul)) coul++;
+      nom = nomPropre(nom); if (pris.some(j => j.nom === nom)) { let n = 2; while (pris.some(j => j.nom === nom.slice(0, 12) + ' ' + n)) n++; nom = nom.slice(0, 12) + ' ' + n; }
+      this.joueurs.set(id, { id, nom, cls: CLASSES.includes(cls) ? cls : CLASSES[0], coul, pts: 0, gain: 0, tps: null, etat: 'salon', envoie, vu: this.temps(), pos: null });
+      this.annonce(); return true;
+    }
+    sort(id) { if (!this.joueurs.delete(id)) return; if (this.phase === 'course') this.verifie(); this.annonce(); }
+    envoie(j, m) { try { j.envoie(m); } catch (e) { } }
+    tous(m) { for (const j of [...this.joueurs.values()]) this.envoie(j, m); }
+    annonce() {
+      const reste = this.fin ? Math.max(0, (this.fin - this.temps()) / 1000) : null;
+      const joueurs = [...this.joueurs.values()].map(({ id, nom, cls, coul, pts, gain, tps, etat }) => ({ id, nom, cls, coul, pts, gain, tps, etat }));
+      for (const j of [...this.joueurs.values()]) this.envoie(j, { t: 'etat', toi: j.id, code: this.code, phase: this.phase, choix: this.choix, manche: this.manche, reste, joueurs });
+    }
+    recoit(id, m) {
+      const j = this.joueurs.get(id); if (!j || !m || typeof m !== 'object') return;
+      j.vu = this.temps();
+      if (m.t === 'p') { // position : [instant, x, y, s, cap, drapeaux] et, au bout d'une corde, le point d'ancrage
+        if (j.etat !== 'course' && j.etat !== 'fini' || !Array.isArray(m.d) || m.d.length !== 6 && m.d.length !== 9 || !m.d.every(nombre)) return;
+        j.pos = m.d; this.sale = true; if (this.temps() - this.dernier >= 60) this.relaie();
+      } else if (m.t === 'cls') { if (CLASSES.includes(m.cls) && m.cls !== j.cls) { j.cls = m.cls; this.annonce(); } }
+      else if (m.t === 'fin') {
+        if (j.etat !== 'course' || !nombre(m.tps) || m.tps <= 5 || m.tps > 3600) return;
+        j.etat = 'fini'; j.tps = m.tps;
+        const delai = this.temps() + DELAI * 1000; if (!this.premier) { this.premier = true; this.fin = Math.min(this.fin, delai); }
+        this.verifie(); this.annonce();
+      } else if (m.t === 'abandon') { if (j.etat === 'course') { j.etat = 'abandon'; this.verifie(); this.annonce(); } }
+      else if (id === 'hote') {
+        if (m.t === 'carte') { if (m.c && m.c.k === 'h' || carte(this.C, m.c)) { this.choix = m.c.k === 'h' ? { k: 'h' } : m.c; this.annonce(); } }
+        else if (m.t === 'lancer') { if (this.phase !== 'course') this.lance(); }
+        else if (m.t === 'salon') this.repos();
+        else if (m.t === 'exclure' && m.id !== 'hote') { const q = this.joueurs.get(m.id); if (q) { this.envoie(q, { t: 'refus', m: 'L’hôte t’a retiré du salon.' }); this.sort(m.id); if (this.surExclu) this.surExclu(m.id); } }
+      }
+    }
+    lance() {
+      this.carte = this.choix.k === 'h' ? { k: 'h', g: 1 + Math.floor(this.alea() * 999999998) } : this.choix;
+      this.phase = 'course'; this.manche++; this.premier = false;
+      this.fin = this.temps() + (DEPART + 20 + carte(this.C, this.carte).length / 25) * 1000; // durée maximale : 90 km/h de moyenne
+      let place = 0; const n = this.joueurs.size;
+      for (const j of this.joueurs.values()) { j.etat = 'course'; j.tps = null; j.gain = 0; j.pos = null; }
+      this.annonce();
+      for (const j of [...this.joueurs.values()]) this.envoie(j, { t: 'go', carte: this.carte, dans: DEPART, manche: this.manche, place: place++, n });
+    }
+    verifie() { if (this.phase === 'course' && ![...this.joueurs.values()].some(j => j.etat === 'course')) this.bilan(); }
+    bilan() {
+      const l = [...this.joueurs.values()], arrives = l.filter(j => j.etat === 'fini').sort((a, b) => a.tps - b.tps);
+      for (const j of l) if (j.etat === 'course') j.etat = 'abandon';
+      arrives.forEach((j, i) => { j.gain = POINTS[i]; j.pts += j.gain; });
+      this.phase = 'bilan'; this.fin = arrives.length && l.length > 1 ? this.temps() + BILAN * 1000 : 0; // seul, ou si personne n'est arrivé, on attend l'hôte
+      this.annonce();
+    }
+    repos() { this.phase = 'salon'; this.fin = 0; for (const j of this.joueurs.values()) { j.etat = 'salon'; j.tps = null; } this.annonce(); }
+    relaie() {
+      this.sale = false; this.dernier = this.temps(); const l = []; for (const j of this.joueurs.values()) if (j.pos) l.push([j.id, ...j.pos]);
+      for (const j of [...this.joueurs.values()]) { const q = l.filter(p => p[0] !== j.id); if (q.length) this.envoie(j, { t: 'pos', l: q }); }
+      for (const j of this.joueurs.values()) j.pos = null;
+    }
+    bat() { // à appeler souvent (toutes les 60 ms environ)
+      const t = this.temps(); if (this.sale && t - this.dernier >= 60) this.relaie();
+      if (this.fin && t >= this.fin) { if (this.phase === 'course') this.bilan(); else if (this.phase === 'bilan') this.lance(); }
+      if (t - this.battement > 3000) { this.battement = t; this.tous({ t: 'b' }); for (const j of [...this.joueurs.values()]) if (j.id !== 'hote' && t - j.vu > MUET) { this.sort(j.id); if (this.surExclu) this.surExclu(j.id); } }
+    }
+  }
+
+  // ---------- Dans la page ----------
+  const SRC = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', SOMME = 'sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu';
+  let charge = null;
+  const peerjs = () => racine.Peer ? Promise.resolve() : charge = charge || new Promise((ok, non) => { const s = document.createElement('script'); s.src = SRC; s.integrity = SOMME; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = () => { charge = null; s.remove(); non(Error('Pas de connexion à internet.')); }; document.head.append(s); });
+  const ERREURS = { 'peer-unavailable': 'Aucun salon avec ce code.', 'browser-incompatible': 'Ce navigateur ne permet pas le multijoueur.' };
+  const PANNE = 'Le service de mise en relation ne répond pas.';
+  const ouvre = id => new Promise((ok, non) => { // identifiant auprès du service de mise en relation
+    const p = id ? new racine.Peer(id) : new racine.Peer(), m = setTimeout(() => { p.destroy(); non(Error(PANNE)); }, 20000);
+    p.once('open', () => { clearTimeout(m); ok(p); }); p.once('error', e => { clearTimeout(m); p.destroy(); non(Object.assign(Error(ERREURS[e.type] || PANNE), { type: e.type })); });
+  });
+
+  // Les deux renvoient un lien : { envoie(message), ferme() }. `sur` reçoit les messages du salon, `perdu` la raison d'une coupure.
+  async function creer(C, { nom, cls, sur, perdu }) {
+    await peerjs(); let p, code;
+    for (let n = 0; !p; n++) { code = [...Array(5)].map(() => LETTRES[Math.floor(Math.random() * LETTRES.length)]).join(''); try { p = await ouvre(PREFIXE + code); } catch (e) { if (e.type !== 'unavailable-id' || n > 3) throw e; } }
+    const H = new Hote(C, code), liens = new Map(); let ouvert = true, n = 0;
+    const ferme = () => { if (!ouvert) return; ouvert = false; clearInterval(h); removeEventListener('pagehide', ferme); H.tous({ t: 'refus', m: 'L’hôte a fermé le salon.' }); setTimeout(() => p.destroy(), 250); };
+    H.surExclu = id => { const c = liens.get(id); liens.delete(id); if (c) setTimeout(() => c.close(), 250); };
+    p.on('connection', c => {
+      const id = 'j' + ++n; let entre = false; setTimeout(() => { if (!entre) c.close(); }, 15000);
+      c.on('data', m => { if (!ouvert) return; if (entre) H.recoit(id, m); else if (m && m.t === 'salut') { entre = true; liens.set(id, c); if (!H.entre(id, m.nom, m.cls, x => { if (c.open) c.send(x); })) { liens.delete(id); setTimeout(() => c.close(), 250); } } });
+      const part = () => { liens.delete(id); H.sort(id); }; c.on('close', part); c.on('error', part);
+    });
+    p.on('disconnected', () => { if (ouvert) setTimeout(() => { if (ouvert && p.disconnected && !p.destroyed) p.reconnect(); }, 2000); }); // les joueurs déjà là restent reliés
+    p.on('error', () => { });
+    const h = setInterval(() => H.bat(), 60); addEventListener('pagehide', ferme);
+    H.entre('hote', nom, cls, m => queueMicrotask(() => { if (ouvert) sur(m); }));
+    return { hote: true, code, envoie: m => H.recoit('hote', m), ferme };
+  }
+  async function rejoindre(code, { nom, cls, sur, perdu }) {
+    code = codePropre(code); if (code.length !== 5) throw Error('Un code compte cinq lettres.');
+    await peerjs(); const p = await ouvre();
+    return new Promise((ok, non) => {
+      const c = p.connect(PREFIXE + code, { reliable: true, serialization: 'json' }); let ouvert = false, clos = false, vu = Date.now(), h;
+      const coupe = m => { if (clos) return; clos = true; clearTimeout(m0); clearInterval(h); removeEventListener('pagehide', ferme); setTimeout(() => p.destroy(), 100); if (m === null) return; if (ouvert) perdu(m); else non(Error(m)); };
+      const ferme = () => coupe(null), m0 = setTimeout(() => coupe('Salon trouvé, mais la connexion directe est bloquée par un des deux réseaux.'), 15000);
+      p.on('error', e => { if (!ouvert) coupe(ERREURS[e.type] || PANNE); }); c.on('close', () => coupe('La connexion au salon est coupée.')); c.on('error', () => coupe('La connexion au salon est coupée.'));
+      c.on('open', () => c.send({ t: 'salut', nom, cls }));
+      c.on('data', m => {
+        if (clos || !m || typeof m !== 'object') return; vu = Date.now();
+        if (m.t === 'refus') { coupe(String(m.m).slice(0, 80)); return; }
+        if (!ouvert) { ouvert = true; clearTimeout(m0); h = setInterval(() => { c.send({ t: 'b' }); if (Date.now() - vu > MUET) coupe('Le salon ne répond plus.'); }, 3000); ok({ hote: false, code, envoie: x => { if (c.open) c.send(x); }, ferme }); }
+        sur(m);
+      });
+      addEventListener('pagehide', ferme);
+    });
+  }
+  const API = { Hote, carte, nomPropre, codePropre, creer, rejoindre, prepare: () => peerjs().catch(() => { }), MAX, POINTS, DELAI, BILAN, DEPART };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else racine.Reseau = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 // Affichage 3D, son, commandes et interface. La logique de jeu est dans core.js.
 {
-  const { World, Runner, COURSES, daily, P, DT, CHUNK, MUR, rng, clamp, lerp, smooth } = Core;
+  const { World, Runner, COURSES, NB, daily, P, DT, CHUNK, MUR, rng, clamp, lerp, smooth } = Core;
   const $ = id => document.getElementById(id);
   const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z);
   const dev = {};
@@ -1526,9 +1713,9 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
   // ---------- Sauvegarde ----------
   const KEY = 'devale-v11'; // à changer quand le relief change : les anciens temps ne sont plus comparables
-  let save = { runs: {}, inf: { d: 0, v: 0 }, mute: false, musique: true, visee: true, cls: 'bouclier' };
+  let save = { runs: {}, inf: { d: 0, v: 0 }, mute: false, musique: true, visee: true, cls: 'bouclier', nom: '' };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}'), JSON.parse(localStorage.getItem('devale-reglages') || '{}')); } catch (e) { }
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); localStorage.setItem('devale-reglages', JSON.stringify({ mute: save.mute, musique: save.musique, visee: save.visee, cls: save.cls })); } catch (e) { } };
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); localStorage.setItem('devale-reglages', JSON.stringify({ mute: save.mute, musique: save.musique, visee: save.visee, cls: save.cls, nom: save.nom })); } catch (e) { } };
 
   // ---------- Ambiances ----------
   const BIOMES = [
@@ -1536,7 +1723,9 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     { name: 'Dunes', top2: '#ffe3a0', g: ['#e9bd74', '#e0b066'], road: ['#f3deae', '#f9eac4'], sand: '#f4dfae', cliff: '#c77b50', rock: '#c07650', top: '#55acd6', low: '#fdeccb', sea: '#23abb0', tree: ['cactus', 'palm', 'cactus'], leaf: ['#4d9a5a', '#68ab55'], tuft: '#b79c48', flower: ['#ff7a5c', '#ffd24a', '#fff3d6'], hemi: '#c79a5e', sun: '#fff0c8' },
     { name: 'Neige', top2: '#ffffff', g: ['#f1f6fa', '#e2ecf4'], road: ['#c4d2e0', '#d5e0ea'], sand: '#d9e6ee', cliff: '#7d90ad', rock: '#7488a6', top: '#6aa7d8', low: '#e9f5fb', sea: '#4796bb', tree: ['snow', 'snow', 'pine'], leaf: ['#2f7f6a', '#3f8f78'], tuft: '#b9cfda', flower: ['#d6334a', '#a9c8e8', '#ffffff'], hemi: '#a9bdd4', sun: '#fff5e6' },
     { name: 'Crépuscule', top2: '#f2c65a', g: ['#c9a044', '#bb8f3d'], road: ['#c9906a', '#d9a27a'], sand: '#e3b384', cliff: '#80607a', rock: '#8a7088', top: '#5f63ad', low: '#ffc492', sea: '#4a7aa8', tree: ['round', 'pine', 'round'], leaf: ['#e2662f', '#f0953a'], tuft: '#d9a63c', flower: ['#ff5f45', '#c77be0', '#ffe08a'], hemi: '#a2705c', sun: '#ffcf9a' },
-    { name: 'Volcan', top2: '#a5747c', g: ['#5b5064', '#4f4559'], road: ['#8d7a80', '#9d8a8e'], sand: '#6b5560', cliff: '#3b3342', rock: '#3a3344', top: '#4c3b66', low: '#f59468', sea: '#f0562c', tree: ['dead', 'dead', 'pine'], leaf: ['#7a4a6a', '#8d5570'], tuft: '#8c5a5c', flower: ['#ff7a3c', '#ffb52e', '#ff5f45'], hemi: '#7a5560', sun: '#ffd0a8' }
+    { name: 'Volcan', top2: '#a5747c', g: ['#5b5064', '#4f4559'], road: ['#8d7a80', '#9d8a8e'], sand: '#6b5560', cliff: '#3b3342', rock: '#3a3344', top: '#4c3b66', low: '#f59468', sea: '#f0562c', tree: ['dead', 'dead', 'pine'], leaf: ['#7a4a6a', '#8d5570'], tuft: '#8c5a5c', flower: ['#ff7a3c', '#ffb52e', '#ff5f45'], hemi: '#7a5560', sun: '#ffd0a8' },
+    { name: 'Vergers', top2: '#f6e3a8', g: ['#a5cf7c', '#93c274'], road: ['#e6cfc0', '#f0ddd0'], sand: '#f3dcc8', cliff: '#a98a9c', rock: '#b3a2b4', top: '#7f9fe0', low: '#ffdfe6', sea: '#5fb4c8', tree: ['cerisier', 'cerisier', 'round'], leaf: ['#ff9dbd', '#ffc9d8'], tuft: '#86bf6a', flower: ['#ffffff', '#ff8fb0', '#b99cf0'], hemi: '#b0a08c', sun: '#fff0e4' },
+    { name: 'Marais', top2: '#93a552', g: ['#4b7560', '#3f6656'], road: ['#6b6650', '#7b745a'], sand: '#5d6a52', cliff: '#45505c', rock: '#5b6a70', top: '#2f5a66', low: '#b9d3a4', sea: '#3f7a5c', tree: ['champi', 'saule', 'champi'], leaf: ['#5fe0c4', '#c58bff'], tuft: '#6d8f4a', flower: ['#7dffd8', '#d79bff', '#ffe08a'], hemi: '#4f6a58', sun: '#e6f2c0' }
   ];
   for (const b of BIOMES) for (const k in b) if (k !== 'name' && k !== 'tree') b[k] = Array.isArray(b[k]) ? b[k].map(c => new T.Color(c)) : new T.Color(b[k]);
 
@@ -1620,6 +1809,10 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     palm: [build([[cyl(.26, .36, 2.5), '#8d6844', M(.04, 1.2, 0, 0, 0, -.05)], [cyl(.23, .29, 2.5), '#9b754d', M(.2, 3.5, 0, 0, 0, -.1)], [cyl(.18, .25, 2.4), '#8d6844', M(.42, 5.8, 0, 0, 0, -.12)], ...palmLeaves, [ico(.28), '#5a3a22', M(.75, 6.75, .2)], [ico(.28), '#5a3a22', M(.3, 6.75, -.25)]]), 16],
     cactus: [build([[cyl(.6, .7, 5, 7), W, M(0, 2.5, 0)], [ico(.6), W, M(0, 5, 0)], [cyl(.35, .35, 1.4), '#dddddd', M(.9, 2.4, 0, 0, 0, 1.57)], [cyl(.36, .36, 1.8), '#eeeeee', M(1.5, 3.1, 0)], [cyl(.32, .32, 1.3), '#dddddd', M(-.85, 3.2, 0, 0, 0, 1.57)], [cyl(.33, .33, 1.3), '#eeeeee', M(-1.35, 3.7, 0)]]), 16],
     dead: [build([[cyl(.2, .5, 5, 5), '#3a2c36', M(0, 2.5, 0)], [cyl(.08, .2, 2.6, 5), '#453541', M(.9, 4.2, 0, 0, 0, -.9)], [cyl(.07, .18, 2.2, 5), '#453541', M(-.7, 5, .2, .2, 0, .7)], [cyl(.05, .15, 1.8, 5), '#453541', M(.1, 5.7, -.3, -.4)]]), 16],
+    // Cerisier : tronc fourchu, fleurs en nuages. Champignon géant : seul le chapeau prend la couleur du biome. Saule : rideaux de feuilles tombantes
+    cerisier: [build([[cyl(.28, .5, 2.6, 6), '#6b4650', M(0, 1.2, 0, 0, 0, .08)], [cyl(.16, .27, 2.4, 5), '#6b4650', M(.75, 3.2, 0, 0, 0, -.65)], [cyl(.14, .25, 2.3, 5), '#7a5260', M(-.85, 3.2, .1, 0, 0, .7)], [ico(1.65), W, M(1.35, 4.6, 0, .3, 0, .2, 1, .72, 1)], [ico(1.5), '#f0e4ea', M(-1.5, 4.5, .2, 1, .5, 0, 1, .72, 1)], [ico(1.75), '#fffafc', M(0, 5.7, -.2, .6, 1, 0, 1, .7, 1)], [ico(1), '#e4d2dc', M(.2, 4.2, 1.25, 2, .4, 0, 1, .7, 1)], [ico(.9), '#e4d2dc', M(-.2, 4.3, -1.35, 0, 1, 0, 1, .7, 1)]]), 16],
+    champi: [build([[cyl(.34, .62, 4.2, 7), '#e9e2cc', M(0, 2.1, 0, 0, 0, .05)], [cyl(.85, .5, .28, 8), '#cfc4a8', M(-.08, 3.3, 0)], [cyl(1.5, 2.45, 1, 9), W, M(-.1, 4.75, 0)], [cone(1.5, 1.05, 9), '#f4f4f4', M(-.1, 5.75, 0)], [cyl(2.4, 1.3, .35, 9), '#8a7f92', M(-.1, 4.12, 0)], ...[[.9, 5.3, .9], [-1.2, 5.1, .7], [.2, 5.45, -1.15], [-.6, 5.75, -.5], [1.5, 4.95, -.5]].map(([x, y, z]) => [ico(.27), '#ffffff', M(x, y, z)]), [cyl(.14, .22, 1.3, 5), '#e9e2cc', M(1.15, .6, .5)], [cone(.75, .7, 7), '#e6e6e6', M(1.15, 1.5, .5)]]), 16],
+    saule: [build([[cyl(.32, .7, 3.6, 6), '#4a4238', M(0, 1.7, 0, 0, 0, .1)], [cyl(.18, .3, 2, 5), '#4a4238', M(.6, 4, 0, 0, 0, -.7)], [cyl(.18, .3, 2, 5), '#4a4238', M(-.8, 4, 0, 0, 0, .6)], [ico(2), '#5f7f52', M(0, 5.3, 0, .4, 0, 0, 1.15, .6, 1.15)], ...[...Array(11)].map((_, i) => { const a = i / 11 * 6.283, l = 2.6 + (i * 5 % 4) * .45; return [box(.62, l, .1), i % 2 ? '#6f9159' : '#54744a', M(Math.cos(a) * 2.15, 5.1 - l / 2, Math.sin(a) * 2.15, 0, 1.571 - a)]; })]), 16],
     rock: [build([[ico(1.25), W, M(0, .6, 0, .4, .2, .1, 1, .95, 1.1)], [ico(.7), '#d8d8d8', M(1, .3, .5, 1)], [ico(.5), '#e6e6e6', M(-.9, .25, .7, 2)]]), 12],
     grass: [build([[blade(1, .13), W, M(0, 0, 0)], [blade(.8, .13), '#dadada', M(.3, 0, .1, 0, 1.5)], [blade(.9, .13), '#eeeeee', M(-.25, 0, .15, 0, 3)], [blade(.7, .12), '#d2d2d2', M(.05, 0, -.3, 0, 4.6)]]), 92],
     flower: [build([[box(.06, .8, .06), '#4c9440', M(0, .4, 0)], [ico(.22), W, M(0, .9, 0)], [box(.06, .6, .06), '#4c9440', M(.4, .3, .2)], [ico(.2), '#e8e8e8', M(.4, .68, .2)], [box(.06, .5, .06), '#4c9440', M(-.3, .25, .3)], [ico(.17), W, M(-.3, .55, .3)]]), 42],
@@ -1874,7 +2067,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       const kind = o.kind === 'rock' ? 'rock' : b.tree[Math.floor(o.v * 3)], n = next(kind);
       if (n < 0) continue;
       const id = place(kind, slot, n, o, o.k, 0, 0, -.15);
-      inst[kind].setColorAt(id, kind === 'rock' ? b.rock : tmpC.copy(b.leaf[0]).lerp(b.leaf[1], o.v * 7 % 1));
+      inst[kind].setColorAt(id, kind === 'rock' ? b.rock : kind === 'saule' ? BLANC : kind === 'champi' ? tmpC.copy(BLANC).lerp(b.leaf[o.v < .5 ? 0 : 1], .75) : tmpC.copy(b.leaf[0]).lerp(b.leaf[1], o.v * 7 % 1));
     }
     for (const o of c.decor) {
       const n = next(o.kind); if (n < 0) continue;
@@ -1959,10 +2152,10 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   function setGate(g, s) { const x = world.cx(s); g.position.set(x, world.height(x, s), -s); g.rotation.y = -Math.atan((world.cx(s + 3) - world.cx(s - 3)) / 6); }
 
   // ---------- Le chevalier ----------
-  function makeKnight(ghost) {
-    const A = '#9fb4bd', B = '#6f8792', K = '#4a5f6b', D = '#231f2b', L = '#5a3d2c', T1 = '#3a4a94', T2 = '#2c3873', S = ghost ? '#bfe6ff' : '#f0792e', S2 = ghost ? S : '#c9541f', O = '#d9a441';
+  function makeKnight(ghost, teinte) { // teinte : couleurs d'un rival du salon
+    const A = '#9fb4bd', B = '#6f8792', K = '#4a5f6b', D = '#231f2b', L = '#5a3d2c', T1 = teinte ? teinte[0] : '#3a4a94', T2 = teinte ? teinte[1] : '#2c3873', S = ghost ? '#bfe6ff' : teinte ? teinte[0] : '#f0792e', S2 = ghost ? S : teinte ? teinte[1] : '#c9541f', O = '#d9a441';
     const mat = ghost ? new T.MeshBasicMaterial({ color: '#dff4ff', transparent: true, opacity: .38, depthWrite: false }) : lam;
-    const g = new T.Group(), part = (geo, x, y, z, parent) => { const m = new T.Mesh(build(geo), mat); m.position.set(x, y, z); m.castShadow = !ghost; parent.add(m); return m; };
+    const g = new T.Group(), part = (geo, x, y, z, parent) => { const m = new T.Mesh(build(geo), mat); m.position.set(x, y, z); m.castShadow = !ghost && !teinte; parent.add(m); return m; };
     const piv = new T.Group(); piv.position.y = 1.15; piv.rotation.order = 'YXZ'; g.add(piv); // pivot des acrobaties, aux hanches
     const body = new T.Group(); piv.add(body);
     // Bassin : ceinture, tassettes à pointes
@@ -2215,6 +2408,24 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     if (croissant.visible) { croissant.rotation.set(0, lerp(-1.1, .7, smooth(u * 1.4)), -.35); croissant.material.opacity = (1 - u) * .8; croissant.scale.setScalar(1.2 + u * 1.9); }
   }
 
+  // Pétales des vergers, lucioles du marais : un nuage de points qui suit la caméra, tout est calculé par la carte graphique
+  const airG = new T.BufferGeometry(); { const r = rng(17), a = []; for (let i = 0; i < 420 * 3; i++) a.push(r()); airG.setAttribute('position', new T.Float32BufferAttribute(a, 3)); }
+  const airM = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: uT, h: { value: 600 }, o: { value: 0 }, m: { value: 0 } },
+    vertexShader: `uniform float t,h,m;varying float v;varying float f;void main(){vec3 B=vec3(90.,46.,110.);float q=fract(position.x*37.);
+      vec3 d=mix(vec3(-3.5+sin(t*1.3+q*20.)*.6,-2.6-q,2.),vec3(sin(t*.5+q*30.)*.5,.25,0.),m);
+      vec3 p=position*B+d*t+vec3(sin(t*(.8+q)+q*40.),sin(t*(1.1+q)+q*9.),cos(t*.9+q*25.))*mix(.9,1.6,m);
+      p=mod(p-cameraPosition+B*.5+vec3(0.,0.,40.),B)-B*.5-vec3(0.,0.,40.)+cameraPosition;
+      vec4 e=viewMatrix*vec4(p,1.);v=q;f=smoothstep(2.,7.,-e.z)*(1.-smoothstep(60.,92.,-e.z))*mix(1.,.35+.65*sin(t*(2.+q*2.)+q*50.),m);
+      gl_PointSize=h*mix(.17+.12*q,.34,m)/max(1.,-e.z);gl_Position=projectionMatrix*e;}`,
+    fragmentShader: `uniform float o,m,t;varying float v,f;void main(){vec2 p=gl_PointCoord-.5;float a=v*40.+t*(1.+v*2.);p=mat2(cos(a),sin(a),-sin(a),cos(a))*p;
+      float petale=step(length(p*vec2(1.,1.9)),.46),lueur=pow(max(0.,1.-length(p)*2.),2.2);
+      vec3 c=mix(mix(vec3(1.,.42,.6),vec3(1.,.78,.86),v),mix(vec3(.45,1.,.7),vec3(1.,.9,.4),step(.5,v)),m);
+      float k=mix(petale,lueur*1.5,m)*f*o;if(k<.01)discard;gl_FragColor=vec4(c,min(1.,k));
+      #include <encodings_fragment>
+      }` });
+  const airP = new T.Points(airG, airM); airP.frustumCulled = false; airP.visible = false; scene.add(airP);
+  function ambiance(dt) { const b = world.biomeAt(run.s + 60), m = b === 6 ? 1 : 0, U = airM.uniforms; if (b < 5 || U.m.value !== m && U.o.value > .01) U.o.value = Math.max(0, U.o.value - dt); else { U.m.value = m; U.o.value = Math.min(1, U.o.value + dt); } airP.visible = U.o.value > 0; U.h.value = R.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360)); }
+
   // Halo doré qui s'ouvre autour du chevalier quand il traverse un anneau
   const halos = [0, 1].map(i => { const m = new T.Mesh(new T.TorusGeometry(1, i ? .02 : .045, 4, 28), new T.MeshBasicMaterial({ color: i ? '#fff3b0' : '#ffb52e', transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false })); m.visible = false; scene.add(m); return m; });
   let halo = 0;
@@ -2224,7 +2435,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   // ---------- Son ----------
   let ac, wind, master, zik, son;
   const joue = (n, o) => son && son.jouer(n, o), notes = (l, o = {}, pas = .055) => son && l.forEach((d, i) => son.note(d, { ...o, at: i * pas }));
-  const sol = () => { const b = world.biomeAt(run.s); return run.mur || b === 4 ? 'pierre' : world.path(run.x, run.s) > .5 && b !== 2 ? 'terre' : ['herbe', 'sable', 'neige', 'herbe'][b]; };
+  const sol = () => { const b = world.biomeAt(run.s); return run.mur || b === 4 ? 'pierre' : world.path(run.x, run.s) > .5 && b !== 2 ? 'terre' : ['herbe', 'sable', 'neige', 'herbe', 'pierre', 'herbe', 'herbe'][b]; };
   function audio() {
     if (ac) { ac.resume().catch(() => { }); return; }
     try {
@@ -2258,8 +2469,9 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   addEventListener('mousemove', e => { if (!(locked() || noLock) || TOUCH || state !== 'play') return; turnAcc += clamp(e.movementX, -150, 150) * .0017; lookY = clamp(lookY - e.movementY * .0012, -.3, .3); });
   cv.addEventListener('mousedown', e => { if (TOUCH || (state !== 'play' && state !== 'count')) return; if (e.button === 2) mouse.turbo = true; else if (!e.button) mouse.dive = true; if (!locked()) lock(); });
   addEventListener('mouseup', e => { if (e.button === 2) mouse.turbo = false; else mouse.dive = false; });
-  document.addEventListener('pointerlockchange', () => { if (locked()) noLock = false; if (!locked() && (state === 'play' || state === 'count')) pause(); });
+  document.addEventListener('pointerlockchange', () => { if (locked()) noLock = false; if (!locked() && !voile && (state === 'play' || state === 'count')) pause(); });
   const input = () => {
+    if (voile) return { steer: 0, dive: false, turbo: false };
     let steer = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0) + touch.steer;
     let dive = keys.Space || keys.ArrowDown || keys.KeyS || touch.dive, turbo = keys.ArrowUp || keys.KeyW || touch.turbo;
     if (mouse.dive) dive = true; if (mouse.turbo) turbo = true;
@@ -2268,21 +2480,21 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     return { steer: clamp(steer, -1, 1), dive, turbo };
   };
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (state === 'play' || state === 'count') { if (/Arrow|Space/.test(e.code)) e.preventDefault(); keys[e.code] = true; }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT') return;
+    if (!voile && (state === 'play' || state === 'count')) { if (/Arrow|Space/.test(e.code)) e.preventDefault(); keys[e.code] = true; }
     if (e.repeat) return;
     if (!$('cred').hidden) { if (e.code === 'Escape') credits(false); return; }
     if (!$('set').hidden) { if (e.code === 'Escape') setOpen(false); return; }
-    if (e.code === 'KeyR' && state !== 'menu') start();
-    else if (e.code === 'Escape' || e.code === 'KeyP') { if (state === 'play' || state === 'count') pause(); else if (state === 'pause') resume(); else if (state === 'end') menu(); }
+    if (e.code === 'KeyR' && state !== 'menu') { if (!manche) start(); }
+    else if (e.code === 'Escape' || e.code === 'KeyP') { if (voile) resume(); else if (state === 'play' || state === 'count') pause(); else if (state === 'pause') resume(); else if (state === 'end') menu(); }
     else if (state === 'menu' && mode === 'run' && e.code === 'ArrowLeft') pick(-1);
     else if (state === 'menu' && mode === 'run' && e.code === 'ArrowRight') pick(1);
     else if (state === 'menu' && e.code === 'Enter' && document.activeElement === document.body) start();
   });
   addEventListener('keyup', e => { keys[e.code] = false; });
   const release = () => { for (const k in keys) keys[k] = false; touch.steer = 0; touch.dive = touch.turbo = mouse.dive = mouse.turbo = false; turnAcc = 0; };
-  addEventListener('blur', () => { release(); if (state === 'play') pause(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') pause(); });
+  addEventListener('blur', () => { release(); if (state === 'play' && !manche) pause(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !manche) pause(); });
   let drag = null;
   $('c').addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !drag) drag = { id: e.pointerId, x: e.clientX }; });
   addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) touch.steer = clamp((e.clientX - drag.x) / 55, -1, 1); });
@@ -2296,7 +2508,8 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
   // ---------- Interface ----------
   const courses = [daily(new Date()), ...COURSES];
-  let mode = 'run', ci = 1, state = 'menu', acc = 0, count = 0, trail = [], ghostData = null, sparkN = 0, sparkT = 0, popT = 0, shake = 0, splitT = 0;
+  // mode : 'run' (speedrun), 'inf' (infini) ou 'salon'. piste : parcours chargé, null en infini. manche : course de salon en cours
+  let piste = null, manche = null, voile = false, mode = 'run', ci = 1, state = 'menu', acc = 0, count = 0, trail = [], ghostData = null, sparkN = 0, sparkT = 0, popT = 0, shake = 0, splitT = 0;
   const fmt = t => { const ms = Math.round(t * 1000); return Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0') + '.' + String(ms % 1000).padStart(3, '0'); };
   // Records séparés par classe
   const INFO = {
@@ -2336,9 +2549,9 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   }
   function refresh() {
     const c = courses[ci], best = save.runs[rid(c)], m = best ? medalOf(c, best.t) : -1;
-    $('tabRun').setAttribute('aria-selected', mode === 'run'); $('tabInf').setAttribute('aria-selected', mode !== 'run');
-    $('speedrun').hidden = mode !== 'run'; $('infini').hidden = mode === 'run';
-    $('cName').textContent = c.name; $('cInfo').textContent = BIOMES[c.biome].name + ', ' + (c.length / 1000).toFixed(1).replace('.', ',') + ' km' + (ci ? ' (' + ci + ' sur 5)' : ', le ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
+    $('tabRun').setAttribute('aria-selected', mode === 'run'); $('tabInf').setAttribute('aria-selected', mode === 'inf'); $('tabSal').setAttribute('aria-selected', mode === 'salon'); $('salon').hidden = mode !== 'salon'; vueSalon();
+    $('speedrun').hidden = mode !== 'run'; $('infini').hidden = mode !== 'inf';
+    $('cName').textContent = c.name; $('cInfo').textContent = BIOMES[c.biome].name + ', ' + (c.length / 1000).toFixed(1).replace('.', ',') + ' km' + (ci ? ' (' + ci + ' sur ' + COURSES.length + ')' : ', le ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }));
     $('medals').innerHTML = MED.map(([n, col], i) => `<div class="${m >= 0 && m <= i ? 'won' : ''}" title="${n}">${Decor.piece(col)}${fmt(c.medals[i]).slice(0, -4)}</div>`).join('');
     $('cBest').textContent = best ? fmt(best.t) : 'Aucun';
     const I = infR(); for (const k of CLS) $('k-' + k).setAttribute('aria-checked', k === save.cls); $('kTxt').textContent = INFO[save.cls].txt; $('hCap').textContent = INFO[save.cls].cap + ' (ou Z)'; $('tTurbo').textContent = INFO[save.cls].cap;
@@ -2347,11 +2560,12 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     $('mute').setAttribute('aria-pressed', save.mute); $('sAide').setAttribute('aria-checked', !!save.visee); $('sSon').setAttribute('aria-checked', !save.mute); $('sZik').setAttribute('aria-checked', !!save.musique);
   }
   function load() { // construit le monde du mode choisi
-    world = mode === 'run' ? new World(courses[ci]) : new World({ seed: Math.floor(Math.random() * 1e6) + 1, biome: Math.floor(Math.random() * 5), endless: true });
-    run = new Runner(world, mode === 'run' ? 'run' : 'endless', save.cls); setClass(hero, save.cls); setClass(ghost, save.cls); filin = 0; surfait = false; $('nrj').classList.toggle('trois', save.cls === 'arbalete'); run.assist = !!save.visee;
+    piste = mode === 'inf' ? null : mode === 'run' ? courses[ci] : (Reseau.prepare(), pisteSalon());
+    world = piste ? new World(piste) : new World({ seed: Math.floor(Math.random() * 1e6) + 1, biome: Math.floor(Math.random() * NB), endless: true });
+    run = new Runner(world, piste ? 'run' : 'endless', save.cls); setClass(hero, save.cls); setClass(ghost, save.cls); filin = 0; surfait = false; $('nrj').classList.toggle('trois', save.cls === 'arbalete'); run.assist = !!save.visee;
     for (const t of tiles) t.i = null; for (const f of fleches) f.t = Math.min(f.t, .001);
     stream(run.s, 99);
-    setGate(gates[0], 26); gates[1].visible = mode === 'run'; if (mode === 'run') setGate(gates[1], world.length);
+    setGate(gates[0], 26); gates[1].visible = !!piste; if (piste) setGate(gates[1], world.length);
     mood(1);
   }
   const mv = { top: sky.material.uniforms.top.value, low: sky.material.uniforms.low.value, rock: new T.Color() };
@@ -2363,39 +2577,47 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     for (const m of isles) m.material.color.copy(mv.rock);
   }
   function pick(d) { ci = (ci + d + courses.length) % courses.length; load(); refresh(); drawMap(); }
-  function setMode(m) { if (m === mode) return; mode = m; load(); refresh(); if (m === 'run') drawMap(); }
+  function setMode(m) { if (m === mode) return; if (salon) return message('Quitte d’abord le salon.'); mode = m; load(); refresh(); if (m === 'run') drawMap(); }
 
   function menu() {
     state = 'menu'; release(); $('menu').hidden = false; $('hud').hidden = $('over').hidden = $('pause').hidden = true; $('help').hidden = TOUCH;
+    if (manche) { if (!run.done) salon?.envoie({ t: 'abandon' }); manche = null; } voile = false;
     ghost.g.visible = false; load(); refresh(); drawMap(); resize();
   }
-  function start() {
-    hero.trick = null; hero.trip = hero.hit = 0; hero.piv.rotation.set(0, 0, 0);
+  function start(m) { // m : manche lancée par l'hôte du salon
+    if (mode === 'salon' && !(m && m.fin)) return jouerSalon();
+    manche = m && m.fin ? m : null; voile = false; hero.trick = null; hero.trip = hero.hit = 0; hero.piv.rotation.set(0, 0, 0);
     audio(); release(); document.activeElement?.blur(); load();
     if (save.cls !== 'bouclier') geste(hero, 'range'); // il range son arme avant de partir
+    if (manche) decale();
     hist.length = 0; state = 'count'; count = 1.5; acc = 0; trail = []; sparkN = 0; camInit = false;
     lock(); lookY = 0;
     ghostData = mode === 'run' ? save.runs[rid(courses[ci])] || null : null;
     $('menu').hidden = $('help').hidden = $('over').hidden = true; $('hud').hidden = $('pause').hidden = false; $('hud').classList.remove('fini');
-    $('bar').hidden = false; $('barG').hidden = !(ghostData && ghostData.g); $('lives').hidden = mode === 'run'; $('split').hidden = true; $('tip').hidden = !!(save.vu && save.vu[save.cls]); $('tip').textContent = 'Plonge dans les descentes, relâche dans les montées. ' + INFO[save.cls].aide; $('pop').className = ''; $('pop').textContent = '';
-    $('mainS').textContent = mode === 'run' ? (ghostData ? 'Record ' + fmt(ghostData.t) : courses[ci].name) : 'Corruption derrière toi'; $('main').classList.remove('mal');
+    $('bar').hidden = false; $('barG').hidden = !(ghostData && ghostData.g); $('lives').hidden = !!piste; $('split').hidden = true; $('tip').hidden = !!(save.vu && save.vu[save.cls]); $('tip').textContent = 'Plonge dans les descentes, relâche dans les montées. ' + INFO[save.cls].aide; $('pop').className = ''; $('pop').textContent = '';
+    $('mainS').textContent = piste ? (ghostData ? 'Record ' + fmt(ghostData.t) : piste.name) : 'Corruption derrière toi'; $('main').classList.remove('mal');
     resize();
   }
-  function pause() { state = 'pause'; release(); unlock(); showOver('Pause', '', '', [], 'Reprendre'); $('oNext').hidden = false; $('oNext').textContent = 'Recommencer'; if (wind) wind.g.gain.value = 0; }
-  function resume() { state = count > 0 ? 'count' : 'play'; release(); $('over').hidden = true; lock(); document.activeElement?.blur(); last = performance.now(); }
+  function pause() { if (manche) { voile = true; release(); unlock(); showOver('Pause', '', 'La manche continue sans toi !', [], 'Reprendre'); $('toMenu').textContent = 'Abandonner'; return; } state = 'pause'; release(); unlock(); showOver('Pause', '', '', [], 'Reprendre'); $('oNext').hidden = false; $('oNext').textContent = 'Recommencer'; if (wind) wind.g.gain.value = 0; }
+  function resume() { if (voile) { voile = false; release(); $('over').hidden = true; lock(); document.activeElement?.blur(); return; } state = count > 0 ? 'count' : 'play'; release(); $('over').hidden = true; lock(); document.activeElement?.blur(); last = performance.now(); }
   function showOver(t, v, p, rows, go) {
     $('hud').classList.toggle('fini', state === 'end'); $('oT').textContent = t; $('oV').textContent = v; $('oV').hidden = !v; $('oP').textContent = p; $('oP').hidden = !p; $('medal').hidden = true;
     $('oR').innerHTML = rows.map(([a, b]) => `<div class="stat"><span>${a}</span><span class="num">${b}</span></div>`).join('');
-    $('again').textContent = go; $('oNext').hidden = true; $('over').hidden = false; $('again').focus({ preventScroll: true });
+    $('again').textContent = go; $('again').hidden = false; $('toMenu').textContent = 'Menu'; $('oNext').hidden = true; $('over').hidden = false; $('again').focus({ preventScroll: true });
   }
   function drawLives() { if (hearts !== run.lives) { hearts = run.lives; $('lives').innerHTML = [0, 1, 2].map(i => i < hearts ? HEART : HEART.replace('<svg', '<svg class="off"')).join(''); } }
+  function garde() { // enregistre le temps si c'est un record ; pas de record sur un parcours tiré au hasard
+    const c = piste, old = save.runs[rid(c)]; if (!courses.some(q => q.id === c.id) || old && old.t <= run.time) return;
+    save.runs[rid(c)] = { t: run.time, sp: run.splits, g: trail }; for (const k in save.runs) if (k.startsWith('jour-') && k.split('@')[0] !== courses[0].id) delete save.runs[k]; store();
+  }
   function finish() {
     drawLives();
-    state = 'end'; release(); unlock(); (save.vu = save.vu || {})[save.cls] = 1; store(); $('mainV').textContent = mode === 'run' ? fmt(run.time) : dist(run.s); $('tip').hidden = true; $('count').textContent = ''; $('pause').hidden = true;
+    state = 'end'; release(); unlock(); (save.vu = save.vu || {})[save.cls] = 1; store(); $('mainV').textContent = piste ? fmt(run.time) : dist(run.s); $('tip').hidden = true; $('count').textContent = ''; $('pause').hidden = true;
     const top = Math.round(run.max * 3.6) + ' km/h';
+    if (manche) { voile = false; garde(); salon?.envoie({ t: 'fin', tps: Math.round(run.time * 1000) / 1000 }); notes([0, 2, 3, 5, 7], { v: 1.3 }, .11); bilan(); return; }
     if (mode === 'run') {
       const c = courses[ci], old = save.runs[rid(c)], t = run.time, m = medalOf(c, t), rec = !old || t < old.t;
-      if (rec) { save.runs[rid(c)] = { t, sp: run.splits, g: trail }; for (const k in save.runs) if (k.startsWith('jour-') && k.split('@')[0] !== courses[0].id) delete save.runs[k]; store(); }
+      if (rec) garde();
       showOver(rec ? 'Nouveau record !' : 'Course finie', fmt(t), old ? (rec ? '−' : '+') + Math.abs(t - old.t).toFixed(3) + ' s par rapport à ton record' : 'Bats ce temps contre ton fantôme.', [['Vitesse max', top], ['Atterrissages parfaits', run.perfects], ['Chocs et chutes', run.hits]], 'Recommencer');
       $('medal').hidden = false; $('medal').innerHTML = m >= 0 ? `${Decor.piece(MED[m][1])}Médaille ${['d’or', 'd’argent', 'de bronze'][m]}` : `Bronze à ${fmt(c.medals[2]).slice(0, -4)}`;
       $('oNext').hidden = false; $('oNext').textContent = 'Parcours suivant';
@@ -2407,10 +2629,10 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     }
   }
   $('tabRun').onclick = () => setMode('run'); $('tabInf').onclick = () => setMode('inf');
-  for (const k of CLS) $('k-' + k).onclick = () => { if (save.cls === k) return; save.cls = k; store(); load(); refresh(); };
-  $('prev').onclick = () => pick(-1); $('next').onclick = () => pick(1); $('play').onclick = start;
-  $('again').onclick = () => state === 'pause' ? resume() : start(); $('toMenu').onclick = menu; $('pause').onclick = () => { if (state === 'pause') resume(); else if (state === 'play' || state === 'count') pause(); };
-  const setOpen = v => { if (v && (state === 'play' || state === 'count')) pause(); $('set').hidden = !v; (v ? $('sAide') : $('gear')).focus({ preventScroll: true }); };
+  for (const k of CLS) $('k-' + k).onclick = () => { if (save.cls === k) return; save.cls = k; store(); salon?.envoie({ t: 'cls', cls: k }); load(); refresh(); };
+  $('prev').onclick = () => pick(-1); $('next').onclick = () => pick(1); $('play').onclick = () => start(); $('tabSal').onclick = () => setMode('salon');
+  $('again').onclick = () => state === 'pause' || voile ? resume() : start(); $('toMenu').onclick = () => { if (salon?.hote && etat?.phase === 'bilan' && !voile) salon.envoie({ t: 'salon' }); menu(); }; $('pause').onclick = () => { if (state === 'pause' || voile) resume(); else if (state === 'play' || state === 'count') pause(); };
+  const setOpen = v => { if (v && !voile && (state === 'play' || state === 'count')) pause(); $('set').hidden = !v; (v ? $('sAide') : $('gear')).focus({ preventScroll: true }); };
   const credits = v => { $('cred').hidden = !v; $(v ? 'cOk' : 'sCred').focus({ preventScroll: true }); };
   $('sCred').onclick = () => credits(true); $('cOk').onclick = () => credits(false); $('cred').onclick = e => { if (e.target === $('cred')) credits(false); };
   $('gear').onclick = () => setOpen(true); $('sOk').onclick = () => setOpen(false); $('set').onclick = e => { if (e.target === $('set')) setOpen(false); };
@@ -2472,6 +2694,120 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     run.events.length = 0;
   }
 
+  // ---------- Salon multijoueur ----------
+  // La logique est dans reseau.js. Ici : le panneau du menu, les rivaux à l'écran, le classement.
+  const TEINTES = [['#3f7fd6', '#2c5ca6'], ['#43b26a', '#2f8a4e'], ['#a45be0', '#7b3db3'], ['#ffd23f', '#d9a41f'], ['#e0559a', '#b03a75'], ['#2cc4c4', '#1c9090'], ['#f4f0e6', '#c8c0b0'], ['#4a4458', '#2f2b3a']];
+  const RETARD = 120, rivaux = new Map(), montures = []; // RETARD : on montre les autres avec 120 ms de retard, pour des mouvements lisses
+  let salon = null, etat = null, finA = 0, attente = false, envoiT = 0, seconde = -1, prevenu = '';
+  const fond = Core.hasard(1 + Math.floor(Math.random() * 1e8)); // paysage montré tant que la carte est tirée au hasard
+  const cartes = [{ k: 'h' }, { k: 'jour' }, ...COURSES.map((_, i) => ({ k: 'c', i }))], moi = () => etat?.joueurs.find(j => j.id === etat.toi);
+  const ch = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), rang = n => n + (n === 1 ? 'er' : 'e');
+  const jourISO = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
+  function pisteSalon() { return manche ? manche.piste : etat && Reseau.carte(Core, etat.choix) || fond; }
+  function message(m) { prevenu = m; vueSalon(); if (mode !== 'salon') { mode = 'salon'; load(); refresh(); } }
+  function vueSalon() {
+    const P = $('play'), S = mode === 'salon'; $('zOut').hidden = !!etat; $('zIn').hidden = !etat; $('zMsg').textContent = prevenu; $('zJoin').disabled = attente;
+    P.textContent = !S ? 'Jouer' : attente ? 'Connexion' : !etat ? 'Nouveau salon' : etat.phase === 'course' ? 'Manche en cours' : salon?.hote ? 'Lancer' : 'L’hôte va lancer'; P.disabled = S && (attente || !!etat && (etat.phase === 'course' || !salon?.hote)); P.classList.toggle('long', S && (attente || !salon?.hote || etat?.phase === 'course'));
+    if (!etat) return;
+    $('zCopie').textContent = etat.code; const c = Reseau.carte(Core, etat.choix), H = !!salon?.hote; $('zPrev').hidden = $('zNext').hidden = !H;
+    $('zCarte').textContent = c ? c.name : 'Au hasard'; $('zInfo').textContent = c ? BIOMES[c.biome].name + ', ' + (c.length / 1000).toFixed(1).replace('.', ',') + ' km' : 'Un nouveau parcours à chaque manche';
+    $('zListe').classList.toggle('plein', etat.joueurs.length > 5); $('zListe').replaceChildren(...[...etat.joueurs].sort((a, b) => b.pts - a.pts).map(j => {
+      const li = document.createElement('li'), a = document.createElement('i'), n = document.createElement('b'), k = document.createElement('small'), p = document.createElement('span');
+      a.style.background = j.id === etat.toi ? '#f0792e' : TEINTES[j.coul][0]; n.textContent = j.nom; k.textContent = (j.id === etat.toi ? 'toi, ' : j.id === 'hote' ? 'hôte, ' : '') + INFO[j.cls].nom.toLowerCase(); p.className = 'num'; p.textContent = j.pts + ' pt' + (j.pts > 1 ? 's' : ''); li.append(a, n, k, p);
+      if (H && j.id !== etat.toi) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Retirer ' + j.nom); x.onclick = () => salon.envoie({ t: 'exclure', id: j.id }); li.append(x); }
+      return li;
+    }));
+  }
+  // Les messages viennent d'autres navigateurs : on ne garde que ce qui est attendu
+  function recu(m) {
+    const N = v => typeof v === 'number' && isFinite(v);
+    if (m.t === 'etat' && Array.isArray(m.joueurs)) {
+      const avant = etat && JSON.stringify(etat.choix), joueurs = m.joueurs.slice(0, Reseau.MAX).filter(j => j && INFO[j.cls]).map(j => ({ id: String(j.id).slice(0, 12), nom: Reseau.nomPropre(j.nom), cls: j.cls, coul: (j.coul | 0) & 7, pts: j.pts | 0, gain: j.gain | 0, tps: N(j.tps) ? j.tps : null, etat: String(j.etat) }));
+      etat = { toi: String(m.toi), code: Reseau.codePropre(m.code), phase: String(m.phase), choix: m.choix && m.choix.k ? m.choix : { k: 'h' }, joueurs }; finA = N(m.reste) ? performance.now() + m.reste * 1000 : 0; seconde = -1; prevenu = '';
+      for (const [id, r] of rivaux) { const j = joueurs.find(j => j.id === id); if (!j || j.etat === 'abandon') retire(id); else if (r.f.cls !== j.cls) setClass(r.f, j.cls); }
+      if (state === 'menu') { if (mode === 'salon' && avant !== JSON.stringify(etat.choix)) load(); vueSalon(); }
+      else if (manche) {
+        if (etat.phase === 'salon') menu();
+        else if (etat.phase === 'bilan' && state !== 'end') { state = 'end'; voile = false; release(); unlock(); $('tip').hidden = $('pause').hidden = true; $('count').textContent = ''; bilan(); }
+        else if (state === 'end') bilan();
+      }
+    } else if (m.t === 'go') {
+      const p = Reseau.carte(Core, m.carte); if (!p || !etat) return;
+      const g = { fin: true, piste: p, place: clamp(m.place | 0, 0, 7), n: clamp(m.n | 0, 1, 8), depart: performance.now() + clamp(+m.dans || 0, 0, 10) * 1000 };
+      $('set').hidden = $('cred').hidden = true; mode = 'salon'; for (const id of [...rivaux.keys()]) retire(id);
+      for (const j of etat.joueurs) if (j.id !== etat.toi && j.etat === 'course') ajoute(j);
+      start(g); refresh();
+    } else if (m.t === 'pos' && Array.isArray(m.l)) for (const q of m.l) {
+      const r = Array.isArray(q) && rivaux.get(q[0]), d = r && q.slice(1); if (!r || d.length !== 6 && d.length !== 9 || !d.every(N)) continue;
+      const e = performance.now() - d[0]; r.dec = r.b.length ? Math.min(e, r.dec + .5) : e; // écart entre les deux horloges, au plus court trajet
+      if (!r.b.length || d[0] > r.b[r.b.length - 1][0]) r.b.push(d); if (r.b.length > 20) r.b.shift();
+    }
+  }
+  function quitte(raison) { const l = salon; salon = etat = null; finA = 0; l?.ferme(); for (const id of [...rivaux.keys()]) retire(id); if (manche) { unlock(); menu(); } prevenu = raison || ''; mode === 'salon' && state === 'menu' && load(); refresh(); }
+  async function relie(ouvre) {
+    if (attente || salon) return; save.nom = $('zNom').value = Reseau.nomPropre($('zNom').value); store(); attente = true; prevenu = ''; vueSalon();
+    try { const l = await ouvre({ nom: save.nom, cls: save.cls, sur: recu, perdu: quitte }); salon = l; l.envoie({ t: 'cls', cls: save.cls }); if (mode !== 'salon') { mode = 'salon'; } if (state !== 'menu' && !manche) menu(); }
+    catch (e) { etat = null; prevenu = e.message || 'Connexion impossible.'; }
+    attente = false; refresh();
+  }
+  const rejoindre = () => relie(o => Reseau.rejoindre($('zCode').value, o));
+  function jouerSalon() { if (!salon) relie(o => Reseau.creer(Core, o)); else if (salon.hote && etat?.phase !== 'course') salon.envoie({ t: 'lancer' }); }
+  function changeCarte(d) { if (!salon?.hote) return; const i = cartes.findIndex(c => c.k === etat.choix.k && c.i === etat.choix.i), c = cartes[(i + d + cartes.length) % cartes.length]; salon.envoie({ t: 'carte', c: c.k === 'jour' ? { k: 'jour', d: jourISO() } : c }); }
+  $('zNom').value = save.nom || ''; $('zJoin').onclick = rejoindre; $('zPrev').onclick = () => changeCarte(-1); $('zNext').onclick = () => changeCarte(1); $('zQuit').onclick = () => quitte();
+  $('zCode').oninput = e => { e.target.value = Reseau.codePropre(e.target.value); }; $('zCode').onkeydown = e => { if (e.key === 'Enter') rejoindre(); };
+  $('zCopie').onclick = async () => { // un lien si le jeu est en ligne, sinon le code seul
+    const web = /^http/.test(location.protocol) && !/claude/.test(location.hostname), t = web ? location.origin + location.pathname + '#salon=' + etat.code : etat.code;
+    try { await navigator.clipboard.writeText(t); prevenu = web ? 'Lien d’invitation copié.' : 'Code copié.'; } catch (e) { prevenu = 'Donne ce code à tes amis : ' + etat.code; } vueSalon();
+  };
+
+  // Rivaux : un chevalier par couleur, gardé d'une manche à l'autre
+  function ajoute(j) {
+    let m = montures[j.coul]; if (!m) { const T0 = TEINTES[j.coul]; m = montures[j.coul] = { f: makeKnight(false, T0), ombre: new T.Mesh(blob.geometry, blob.material), corde: new T.Mesh(corde.geometry, corde.material), nom: document.createElement('div'), pion: document.createElement('b') }; m.corde.frustumCulled = false; scene.add(m.ombre, m.corde); m.nom.style.borderColor = m.pion.style.background = T0[0]; $('noms').append(m.nom); $('bar').append(m.pion); }
+    m.nom.textContent = j.nom; m.nom.hidden = true; m.pion.hidden = false; m.pion.style.left = '0%'; m.f.trick = null; m.f.piv.rotation.set(0, 0, 0); setClass(m.f, j.cls); rivaux.set(j.id, { ...m, b: [], dec: 0, sol: true, fl: 0, s: 20 });
+  }
+  function retire(id) { const r = rivaux.get(id); if (!r) return; rivaux.delete(id); r.f.g.visible = r.ombre.visible = r.corde.visible = false; r.nom.hidden = r.pion.hidden = true; }
+  function decale() { run.x = run.px = run.x + (manche.place - (manche.n - 1) / 2) * 1.9; run.y = run.py = world.height(run.x, run.s); } // côte à côte sur la ligne
+  const vP = V(0, 0, 0);
+  function montre(r, at, dt) {
+    const B = r.b, f = r.f; if (!B.length || state === 'menu') { f.g.visible = r.ombre.visible = r.corde.visible = false; r.nom.hidden = true; return; }
+    const t = performance.now() - r.dec - RETARD; while (B.length > 2 && B[1][0] <= t) B.shift();
+    const a = B[0], b = B[1] || a, pas = Math.max(1, b[0] - a[0]), u = b === a ? 0 : clamp((t - a[0]) / pas, 0, 1 + 200 / pas), arret = t > b[0] + 700; // sans nouvelles, il poursuit sur 200 ms puis s'arrête
+    const x = lerp(a[1], b[1], u), s = lerp(a[3], b[3], u), y = Math.max(lerp(a[2], b[2], u), world.floor(x, s, lerp(a[2], b[2], u) + 2)), cap = lerp(a[4], b[4], clamp(u, 0, 1)), fl = b[5], vs = arret ? 0 : (b[3] - a[3]) / pas * 1000, vy = arret ? 0 : (b[2] - a[2]) / pas * 1000;
+    r.s = s; const sol = !!(fl & 1), loin = Math.abs(s - at.s), pres = Math.hypot(s - at.s, x - at.x, y - at.y);
+    f.g.visible = loin < 420 && pres > 1.7; r.pion.style.left = clamp(s / world.length * 100, 0, 100) + '%';
+    if (f.g.visible) {
+      if (r.sol && !sol && vy > 9 && !(fl & 10) && !f.trick) trick(f, any(f, vy > 22 ? ['double', 'arriere', 'tire'] : ['avant', 'arriere', 'vrille', 'roue']), clamp(vy / 30, .5, 1.1));
+      if (!r.sol && sol) f.hit = .5;
+      const neuf = fl & ~r.fl, fini = r.fl & ~fl; if (neuf & 16) geste(f, 'coup'); if (neuf & 8) { f.trick = null; f.piv.rotation.set(0, 0, 0); geste(f, 'tir'); } if (fini & 8) geste(f, 'range'); if (neuf & 4) geste(f, 'ecu');
+      const ancre = fl & 8 && b.length > 6; pose(f, { idle: arret, ground: sol, speed: vs, dive: !!(fl & 2), turbo: !!(fl & 4), corde: ancre ? { u: (s - b[8]) / 30 } : null, vy, near: 9, steer: clamp((b[4] - a[4]) / pas * 300, -1, 1) }, dt);
+      setHero(f, x, y, s, -cap, sol ? Math.atan2(vy, Math.max(20, vs)) : Math.atan2(vy, Math.max(20, vs)));
+      r.corde.visible = !!ancre; if (ancre) { f.g.updateMatrixWorld(true); f.main.arbalete.localToWorld(bout.set(0, .1, -.7)); but.set(b[6], b[7], -b[8]).sub(bout); const l = but.length(); but.normalize(); r.corde.position.copy(bout).addScaledVector(but, l / 2); r.corde.quaternion.setFromUnitVectors(UP, but); r.corde.scale.set(1, l, 1); }
+    } else r.corde.visible = false;
+    r.sol = sol; r.fl = fl;
+    const g = world.floor(x, s, y + .6); r.ombre.visible = f.g.visible && loin < 160; if (r.ombre.visible) { const q = run.slope(x, s, y + .6); r.ombre.position.set(x, g + .12, -s); r.ombre.quaternion.setFromUnitVectors(UP, V(-q.dx, 1, q.ds).normalize()); r.ombre.scale.setScalar(clamp(.8 - (y - g) * .015, .35, .8)); }
+    vP.set(x, y + 3.7, -s).project(cam); const vu = f.g.visible && vP.z < 1 && Math.abs(vP.x) < 1.05 && Math.abs(vP.y) < 1.05 && pres > 4; r.nom.hidden = !vu;
+    if (vu) r.nom.style.transform = `translate(-50%,-100%) translate(${((vP.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - vP.y) / 2 * innerHeight).toFixed(1)}px) scale(${clamp(1.15 - pres / 260, .62, 1).toFixed(2)})`;
+  }
+  const classe = () => { const m = moi(), v = j => j.etat === 'fini' ? 1e7 - (j.tps || 0) : j.etat !== 'course' ? -1e7 : j.id === etat.toi ? run.done ? 1e7 - run.time : run.s : rivaux.get(j.id)?.s || 0; return m ? etat.joueurs.filter(j => j.etat !== 'salon').sort((a, b) => v(b) - v(a)) : []; };
+  const sursis = () => finA ? Math.max(0, Math.ceil((finA - performance.now()) / 1000)) : 0;
+  function reseau(at, dt) { // à chaque image tant qu'on est dans un salon
+    if (manche && (state === 'play' || state === 'count') && (envoiT += dt) >= 1 / 15) {
+      envoiT %= 1 / 15; const r2 = v => Math.round(v * 100) / 100, d = [Math.round(performance.now()), r2(run.x), r2(run.y), r2(run.s), r2(Math.atan2(run.vx, Math.max(20, run.vs))), (run.ground ? 1 : 0) | (run.dive ? 2 : 0) | (run.turbo ? 4 : 0) | (run.corde ? 8 : 0) | (run.coup > 0 ? 16 : 0)];
+      if (run.corde) d.push(r2(run.corde.x), r2(run.corde.y), r2(run.corde.s)); salon.envoie({ t: 'p', d });
+    }
+    for (const r of rivaux.values()) montre(r, at, dt);
+    if (!manche || !etat) return;
+    const q = sursis();
+    if (state === 'play') { const l = classe(), n = l.findIndex(j => j.id === etat.toi) + 1; ecrit('mainS', (l.length > 1 ? rang(n) + ' sur ' + l.length : piste.name) + (q && q <= Reseau.DELAI && l.some(j => j.etat === 'fini') ? ', fin dans ' + q + ' s' : '')); }
+    else if (state === 'end' && q !== seconde) { seconde = q; $('oP').textContent = suite(q); }
+  }
+  const suite = q => etat.phase === 'course' ? 'Les autres courent encore' + (q ? ', fin dans ' + q + ' s.' : '.') : q ? 'Prochaine manche dans ' + q + ' s.' : salon?.hote ? 'À toi de lancer la suite.' : 'L’hôte va lancer la suite.';
+  function bilan() {
+    const l = classe(), n = l.findIndex(j => j.id === etat.toi) + 1, m = moi(), fini = etat.phase === 'bilan', ok = m?.etat === 'fini' || run.done;
+    showOver(!ok ? 'Trop tard !' : n === 1 && fini && l.length > 1 ? 'Victoire !' : l.length > 1 ? rang(n) + ' place' : 'Course finie', ok ? fmt(run.done ? run.time : m.tps) : '', suite(sursis()), l.map((j, i) => [`<b style="color:${j.id === etat.toi ? 'var(--rouge)' : 'inherit'}">${j.etat === 'abandon' ? '–' : i + 1}. ${ch(j.nom)}</b>`, (j.etat === 'fini' ? fmt(j.tps) : j.etat === 'course' ? 'en course' : 'pas arrivé') + (fini ? ` (${j.pts} pt${j.pts > 1 ? 's' : ''})` : '')]), 'Manche suivante');
+    $('again').hidden = !(fini && salon?.hote); $('toMenu').textContent = 'Salon'; seconde = -1;
+  }
+
   // ---------- Boucle ----------
   let last = performance.now(), camInit = false, snap = false, pit = 0, turn = 0, fx = 0, fy = 0, headLag = 0, dst = 10, lift = 0, kick = 0, slow = 0, frames = 0, quality = Math.min(2, devicePixelRatio || 1), clock = 0, hearts = -1, wasGround = true, dip = 0, dipV = 0, surge = 0, front = -1e6, coeur = 0;
   function resize() {
@@ -2484,8 +2820,8 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   function setHero(f, x, y, s, yaw, slope) { f.g.position.set(x, y, -s); f.g.rotation.set(0, yaw, 0); f.tilt += (slope - f.tilt) * .2; f.g.rotateX(f.tilt * .55); }
   function frame(now) {
     requestAnimationFrame(frame);
-    const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt;
-    if (zik && run) zik.maj({ infini: mode !== 'run', actif: save.musique && !save.mute, etat: state, vitesse: run.vs, air: run.ground ? 0 : run.air, corruption: mode === 'run' ? 0 : run.corruption, biome: world.biomeAt(run.s) });
+    const reel = Math.max(0, now - last) / 1000, dt = Math.min(.05, reel); last = now; clock += dt;
+    if (zik && run) zik.maj({ infini: !piste, actif: save.musique && !save.mute, etat: state, vitesse: run.vs, air: run.ground ? 0 : run.air, corruption: piste ? 0 : run.corruption, biome: world.biomeAt(run.s) });
     if (state === 'pause') { draw(); return; }
 
     // Baisse la qualité si la machine ne suit pas
@@ -2493,15 +2829,15 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
     const inp = dev.auto ? dev.auto(run) : input();
     if (state === 'count') {
-      const a = Math.ceil(count / .5); count -= dt; const b = Math.ceil(count / .5);
+      const pas = manche ? 1 : .5, a = Math.ceil(count / pas); count = manche ? (manche.depart - performance.now()) / 1000 : count - dt; const b = Math.ceil(count / pas);
       if (a !== b && b > 0) joue('tambour', { v: .7, note: 1 });
       $('count').textContent = count > 0 ? b : 'Go !';
-      if (count <= 0) { state = 'play'; joue('tambour', { taux: 1.5, note: 1 }); joue('elan', { v: .7 }); run.vs = 34; }
+      if (count <= 0) { state = 'play'; joue('tambour', { taux: 1.5, note: 1 }); joue('elan', { v: .7 }); run.vs = 34; if (manche) acc = -count; }
     } else if (state === 'play') {
-      acc += dt;
-      while (acc >= DT && !run.done) {
+      acc += manche ? reel : dt; // en salon le temps ne s'arrête jamais : après un ralentissement, on rattrape
+      for (let n = 0; acc >= DT && !run.done && n < 120; n++) {
         inp.turn = dev.auto ? 0 : turnAcc; turnAcc = 0; run.step(inp); inp.turn = 0; acc -= DT;
-        if (mode === 'run' && trail.length < 9000 && run.time * 10 >= trail.length / 3) trail.push(+run.x.toFixed(1), +run.y.toFixed(1), +run.s.toFixed(1));
+        if (piste && trail.length < 9000 && run.time * 10 >= trail.length / 3) trail.push(+run.x.toFixed(1), +run.y.toFixed(1), +run.s.toFixed(1));
       }
       if (run.time > .5) $('count').textContent = '';
       if (run.time > 9) $('tip').hidden = true;
@@ -2509,7 +2845,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     }
     stream(run.s, 2); mood(1 - Math.exp(-dt * .9));
 
-    const ia = state === 'play' && run.freeze <= 0 ? acc / DT : 1, at = { x: lerp(run.px, run.x, ia), y: lerp(run.py, run.y, ia), s: lerp(run.ps, run.s, ia) };
+    const ia = state === 'play' && run.freeze <= 0 ? Math.min(1, acc / DT) : 1, at = { x: lerp(run.px, run.x, ia), y: lerp(run.py, run.y, ia), s: lerp(run.ps, run.s, ia) };
     const moving = state === 'play' || state === 'end', slope = run.along(), sp = run.speed;
     const yaw = moving ? -Math.atan2(run.vx, Math.max(20, run.vs)) : 0;
     let near = 9; if (!run.ground) for (let q = .06; q < .4; q += .06) if (run.y + run.vy * q - P.FALL * q * q / 2 < world.floor(run.x + run.vx * q, run.s + run.vs * q, run.y + 1)) { near = q; break; }
@@ -2537,7 +2873,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     if (state === 'play' && run.ground && sp > 24 && Math.random() < dt * 30) { const b = BIOMES[world.biomeAt(at.s)]; puff(at.x, at.y, at.s, 1, run.mur ? b.rock : world.path(at.x, at.s) > .5 ? b.road[1] : b.g[0], 2.5, .6, run.vs * .3); }
     if (run.turbo && state === 'play') { if (Math.random() < dt * 28) puff(at.x, at.y - .2, at.s - 1.8, 1, tmpC.set('#ff8a5c'), 2.5, .45, run.vs * .35); };
 
-    lame(); balancier(dt); archers(at, dt); uT.value = clock % 1000; halo = Math.max(0, halo - dt * 2);
+    lame(); balancier(dt); archers(at, dt); ambiance(dt); uT.value = clock % 1000; halo = Math.max(0, halo - dt * 2);
     halos.forEach((m, i) => { const q = clamp((1 - halo) * 1.15 - i * .15, 0, 1); m.visible = halo > 0; m.scale.setScalar(3.6 + (1 - (1 - q) ** 2) * (i ? 5 : 3.4)); m.material.opacity = (1 - q) * .9; m.position.set(at.x, at.y + 1.4, -at.s - 1.5); m.rotation.set(0, yaw, clock * 2); });
 
     // Repère d'atterrissage
@@ -2554,6 +2890,8 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       ghost.g.visible = Math.abs(s - at.s) > 3 || Math.abs(x - at.x) > 3; pose(ghost, { vy: 0, near: 9, ground: y - world.floor(x, s, y + .6) < .6, speed: 50, steer: 0 }, dt); setHero(ghost, x, y, s, 0, 0);
       $('barG').style.left = clamp(s / world.length * 100, 0, 100) + '%';
     }
+
+    if (salon) reseau(at, dt);
 
     // Caméra
     if (state === 'menu') {
@@ -2600,7 +2938,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
     pm.instanceMatrix.needsUpdate = true;
     lines.material.opacity = state === 'play' ? clamp((sp - 55) / 110, 0, .4) : 0; lines.visible = lines.material.opacity > 0;
     if (lines.visible) { ld.forEach((l, i) => { l.z -= sp * dt * 1.4; if (l.z < -8) l.z += 95; lines.setMatrixAt(i, tmpM.makeTranslation(at.x + Math.cos(l.a) * l.r * 1.5, at.y + 3 + Math.sin(l.a) * l.r, -at.s - l.z)); }); lines.instanceMatrix.needsUpdate = true; }
-    storm.visible = mode !== 'run' && state !== 'menu'; uP.value = clock % 1000;
+    storm.visible = !piste && state !== 'menu'; uP.value = clock % 1000;
     const ecart = at.s - run.wall, pris = storm.visible && ecart < 0 && state === 'play'; front = !storm.visible ? -1e6 : front < -1e5 ? run.wall : lerp(front, run.wall, 1 - Math.exp(-dt * 7)); uF.value = front;
     if (pris && Math.random() < dt * 40) puff(at.x + (Math.random() - .5) * 9, at.y, at.s + 6 + Math.random() * 14, 1, tmpC.set(Math.random() < .5 ? '#c23bd0' : '#3a1450'), 5, .7, run.vs * .5);
     if (storm.visible && state === 'play' && ecart < 110 && (coeur -= dt) <= 0) { const f = clamp(1 - ecart / 110, 0, 1); coeur = lerp(.95, .36, Math.max(f, run.corruption)); tone(58, .2, 'sine', .12 + .22 * f, 38); }
@@ -2608,10 +2946,10 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
 
     // Affichage
     if (state === 'play' || state === 'count') {
-      $('mainV').textContent = mode === 'run' ? fmt(run.time) : dist(run.s);
+      $('mainV').textContent = piste ? fmt(run.time) : dist(run.s);
       ecrit('speed', '' + Math.round(run.vs * 3.6)); $('nrjI').style.width = run.energy + '%'; const n = run.charges, B = run.cls === 'bouclier', pret = B ? run.energy >= 20 : n > 0; $('nrj').classList.toggle('ready', pret);
       const nl = B ? (pret ? 'Turbo prêt' : 'Turbo') : n ? n + (run.cls === 'epee' ? ' coup prêt' : n > 1 ? ' carreaux prêts' : ' carreau prêt') : INFO[run.cls].nom + ' en recharge'; ecrit('nl', nl + (pret && !TOUCH ? ' : touche ↑' : ''));
-      if (mode === 'run') $('barI').style.width = clamp(run.s / world.length * 100, 0, 100) + '%';
+      if (piste) $('barI').style.width = clamp(run.s / world.length * 100, 0, 100) + '%';
       else {
         const gap = run.s - run.wall; $('barI').style.width = clamp(100 - gap / P.TEMPETE_LOIN * 100, 0, 100) + '%'; ecrit('mainS', gap < 0 ? 'Sol corrompu, fuis !' : 'Corruption à ' + Math.round(gap) + ' m');
         $('main').classList.toggle('mal', gap < 0 || run.corruption > .05); if (run.corruption > 0) $('barI').style.width = run.corruption * 100 + '%';
@@ -2619,7 +2957,7 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
       }
       sparkT -= dt; if (splitT > 0 && (splitT -= dt) <= 0) $('split').hidden = true;
     }
-    $('danger').style.opacity = mode !== 'run' && state === 'play' ? clamp(Math.max((1 - (run.s - run.wall) / 120) * .45, run.corruption * (.85 + Math.sin(clock * 11) * .12)), 0, .97) : 0;
+    $('danger').style.opacity = !piste && state === 'play' ? clamp(Math.max((1 - (run.s - run.wall) / 120) * .45, run.corruption * (.85 + Math.sin(clock * 11) * .12)), 0, .97) : 0;
     if (wind) { wind.g.gain.value = state === 'play' ? clamp((sp - 80) / 400, 0, .05) : 0; wind.f.frequency.value = 180 + sp * 2; }
     draw();
   }
@@ -2627,11 +2965,12 @@ kbd{display:inline-block;font:600 16px/1 Grenze,serif;color:#fff3d9;background:v
   function setFov(f) { cam.fov = f; cam.updateProjectionMatrix(); }
 
   // Accès de test, sans effet sur le jeu
-  Object.defineProperties(dev, Object.getOwnPropertyDescriptors({ get run() { return run; }, get state() { return state; }, info: R.info, get son() { return { ac, master, zik }; }, stream, get cam() { return cam; }, hero, trick, keys }));
+  Object.defineProperties(dev, Object.getOwnPropertyDescriptors({ get run() { return run; }, get state() { return state; }, info: R.info, get son() { return { ac, master, zik }; }, stream, get cam() { return cam; }, hero, trick, keys, get salon() { return salon; }, get etat() { return etat; }, get rivaux() { return rivaux; }, get manche() { return manche; } }));
   window.__devale = dev;
   Decor.demarrer(); document.fonts?.ready.then(() => { if (state === 'menu') drawMap(); });
   // Les menus répondent : le bois claque, l'arme choisie se fait entendre
   addEventListener('click', e => { const b = e.target.closest?.('button'); if (!b || state === 'count') return; const k = b.id.slice(2); if (CLS.includes(k)) joue({ bouclier: 'plaque', epee: 'lame', arbalete: 'detente' }[k], { v: .6 }); else joue('declic', { v: .6 }); });
+  { const c = Reseau.codePropre(new URLSearchParams(location.hash.slice(1)).get('salon')); if (c.length === 5) { mode = 'salon'; $('zCode').value = c; } }
   menu();
   document.fonts?.ready.then(() => mode === 'run' && drawMap());
   requestAnimationFrame(frame);
